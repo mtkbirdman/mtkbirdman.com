@@ -18,6 +18,9 @@ FIGURES={
     'banked-turn-forces':fm.banked_turn_forces,'total-energy-comparison':fi.total_energy_comparison,
     'pitot-static-system':fi.pitot_static_system,'compass-acceleration-error':fi.compass_acceleration_error,
     'weight-and-balance':wb.weight_and_balance,
+    'boundary-layer':aero.boundary_layer,'boundary-layer-separation':aero.boundary_layer_separation,
+    'wing-geometry':aero.wing_geometry,'maccready-ring':fi.maccready_ring,
+    'airspeed-indicator-markings':fi.airspeed_indicator_markings,
 }
 
 def three_view():
@@ -27,6 +30,9 @@ def three_view():
     return fig
 FIGURES['glider-three-view']=three_view
 
+# The 2024-08 source figures used a tight bounding box and 180 dpi.
+SOURCE_FIGURES={'boundary-layer','boundary-layer-separation','wing-geometry','maccready-ring','airspeed-indicator-markings'}
+
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,default=ROOT/'authoring/generated-figures');p.add_argument('--figure',choices=sorted(FIGURES),action='append');a=p.parse_args()
     output=a.output.resolve()
@@ -35,5 +41,6 @@ if __name__=='__main__':
     output.mkdir(parents=True,exist_ok=True);configure()
     for name in a.figure or FIGURES:
         fig=FIGURES[name]()
-        for fmt in ('png','svg'):fig.savefig(output/f'{name}.{fmt}',dpi=160,facecolor='white')
+        save_options=dict(dpi=180,bbox_inches='tight',pad_inches=.14) if name in SOURCE_FIGURES else dict(dpi=160)
+        for fmt in ('png','svg'):fig.savefig(output/f'{name}.{fmt}',facecolor='white',**save_options)
         plt.close(fig);print(name)

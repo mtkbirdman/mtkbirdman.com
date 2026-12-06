@@ -1,6 +1,6 @@
 # 承認済み解説の原本
 
-`approved/YYYY-MM/Pxx.html` はレビュー・承認を経た原稿。2026-06/P26.html は第7稿の完全なコピーである。公開用JSONは `tools/build_explanations.py` で生成する。原本と公開用JSONを手動で別々に校閲しない。
+`approved/YYYY-MM/Pxx.html` はレビュー・承認を経た原稿。2026-06/P26.html は第7稿の完全なコピーである。2024-08/P26.html は第3稿に合意済みの最終修正を反映した承認済み原稿である。2024年8月版は原典未照合で、正答はCSV収録値を使用している。公開用JSONは `tools/build_explanations.py` で生成する。原本と公開用JSONを手動で別々に校閲しない。
 
 ## 次の原稿を追加する場合
 

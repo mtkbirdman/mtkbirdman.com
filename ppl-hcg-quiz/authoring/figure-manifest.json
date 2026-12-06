@@ -13,5 +13,10 @@
   "be7e1af95958f727de1017f8b08db1e237498e31b8d826a38b339cfdff89f261": "total-energy-comparison.png",
   "06075b050cd88b653d06347721d10b73c9127811bf121bb4b8f12a62db1ad577": "pitot-static-system.png",
   "09c47dae88d366ddcb8beebf0e8224bfd5912fd6a6ea4efb4ae215c0c215b63b": "compass-acceleration-error.png",
-  "115aa8832b98f79b8ed177e82bd2c87399b2d23670efabbd3f88cdfe456398cd": "weight-and-balance.png"
+  "115aa8832b98f79b8ed177e82bd2c87399b2d23670efabbd3f88cdfe456398cd": "weight-and-balance.png",
+  "8b539f662bbbaaec3d05bea64a0b541f36e553e5d26ccc78bf789ac125c83fe6": "airspeed-indicator-markings.png",
+  "4c7fb1c80e2cfa4cb3dbbf0e2121f9d6395ddb83cd1f2bf9e2661abe33a66a5a": "boundary-layer-separation.png",
+  "11c1cc39c89120c8c01f85f7155b2253665f4200bf5a8facee72e130d0adaa82": "boundary-layer.png",
+  "ffcd34d62734881eb065fd56ec8bfaa9991eb38f7c6bd130907cd1ed04535d34": "maccready-ring.png",
+  "f300a7101c7a2c43e639229900c3ce052e703baf27c054540d214310504c5890": "wing-geometry.png"
 }

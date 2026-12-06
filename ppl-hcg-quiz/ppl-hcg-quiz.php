@@ -2,7 +2,7 @@
 /**
  * Plugin Name: PPL HCG Quiz
  * Description: 自家用操縦士（滑空機）の学科試験問題をショートコードで出題します。
- * Version: 1.1.2
+ * Version: 1.1.3
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Text Domain: ppl-hcg-quiz
@@ -127,8 +127,8 @@ function ppl_hcg_quiz_render(): string
     }
 
     // ショートコードを使用したページだけで読み込む。
-    wp_enqueue_style('ppl-hcg-quiz', plugins_url('style.css', __FILE__), [], '1.1.2');
-    wp_enqueue_script('ppl-hcg-quiz', plugins_url('question.js', __FILE__), [], '1.1.2', true);
+    wp_enqueue_style('ppl-hcg-quiz', plugins_url('style.css', __FILE__), [], '1.1.3');
+    wp_enqueue_script('ppl-hcg-quiz', plugins_url('question.js', __FILE__), [], '1.1.3', true);
 
     ob_start();
     ?>

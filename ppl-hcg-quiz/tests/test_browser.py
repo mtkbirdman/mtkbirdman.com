@@ -62,36 +62,43 @@ def test_browser():
         }''')
         assert report['sizes'][:5]==[403,83,103,113,104],report
         assert (report['total'],report['graded'],report['skipped'])==(1366,1361,5),report
+        assert report['withExp']==108,report
+        for period in ('2026-06','2024-08'):
+            label=next(q['label'] for q in data if q['id']==f'{period}-P26-01')
+            approved=[q for q in data if q['id'].startswith(f'{period}-P26-')]
+            root.locator('select').select_option(label=label)
+            exp=root.locator('.ppl-hcg-quiz-explanation')
+            for i,q in enumerate(approved,1):
+                root.locator(f'button[data-choice="{q["answer"]}"]').click()
+                assert exp.is_visible()
+                assert exp.locator('img').count()==sum('figure' in b for b in q['explanation']['blocks'])
+                for img in exp.locator('img').all():img.evaluate('(el) => el.decode()')
+                assert exp.locator('.ppl-hcg-quiz-references li').count()==len(q['explanation']['references'])
+                for a in exp.locator('.footnote-ref a').all():
+                    href=a.get_attribute('href');assert exp.locator('[id="'+href[1:]+'"]').count()==1
+                assert '編集・確認事項（非公開）' not in exp.inner_text()
+                if i==16: assert exp.locator('.swatch').count()==5
+                if q['explanation']['related_articles']:
+                    assert exp.locator('h4').all_text_contents()[-2:]==['関連記事','参考文献']
+                if os.getenv('PPL_SCREENSHOTS') and i in (2,3,5,7,9,12,13,14,16,20):
+                    dest=Path(os.environ['PPL_SCREENSHOTS']);dest.mkdir(parents=True,exist_ok=True);exp.screenshot(path=str(dest/f'{period}-q{i:02}-desktop.png'))
+                root.locator('.ppl-hcg-quiz-next').click()
         label=next(q['label'] for q in data if q['id']=='2026-06-P26-01')
-        approved=[q for q in data if q['id'].startswith('2026-06-P26-')]
-        root.locator('select').select_option(label=label)
-        exp=root.locator('.ppl-hcg-quiz-explanation')
-        for i,q in enumerate(approved,1):
-            root.locator(f'button[data-choice="{q["answer"]}"]').click()
-            assert exp.is_visible()
-            assert exp.locator('img').count()==sum('figure' in b for b in q['explanation']['blocks'])
-            for img in exp.locator('img').all():img.evaluate('(el) => el.decode()')
-            assert exp.locator('.ppl-hcg-quiz-references li').count()==len(q['explanation']['references'])
-            for a in exp.locator('.footnote-ref a').all():
-                href=a.get_attribute('href');assert exp.locator('[id="'+href[1:]+'"]').count()==1
-            assert '編集・確認事項（非公開）' not in exp.inner_text()
-            if i==16: assert exp.locator('.swatch').count()==5
-            if q['explanation']['related_articles']:
-                assert exp.locator('h4').all_text_contents()[-2:]==['関連記事','参考文献']
-            if os.getenv('PPL_SCREENSHOTS') and i in (3,7,13,16,20):
-                dest=Path(os.environ['PPL_SCREENSHOTS']);dest.mkdir(parents=True,exist_ok=True);exp.screenshot(path=str(dest/f'q{i:02}-desktop.png'))
-            root.locator('.ppl-hcg-quiz-next').click()
         for r in [roots.nth(0),roots.nth(1)]:
             r.locator('select').select_option(label=label);r.locator('button[data-choice="0"]').click();r.locator('.ppl-hcg-quiz-next').click();r.locator('button[data-choice="0"]').click()
         ids=page.locator('.ppl-hcg-quiz-explanation [id]').evaluate_all('(els)=>els.map(x=>x.id)');assert len(ids)==len(set(ids))==2
         href=root.locator('.footnote-ref a').first.get_attribute('href');root.locator('.footnote-ref a').first.click();assert page.evaluate('location.hash')==href
-        page.set_viewport_size({'width':390,'height':850});root.locator('select').select_option(label=label)
-        for i,q in enumerate(approved,1):
-            root.locator('button[data-choice="0"]').click()
-            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),i
-            if os.getenv('PPL_SCREENSHOTS') and i in (13,16,20):
-                exp.screenshot(path=str(Path(os.environ['PPL_SCREENSHOTS'])/f'q{i:02}-mobile.png'))
-            root.locator('.ppl-hcg-quiz-next').click()
+        page.set_viewport_size({'width':390,'height':850})
+        for period in ('2026-06','2024-08'):
+            label=next(q['label'] for q in data if q['id']==f'{period}-P26-01')
+            approved=[q for q in data if q['id'].startswith(f'{period}-P26-')]
+            root.locator('select').select_option(label=label)
+            for i,q in enumerate(approved,1):
+                root.locator('button[data-choice="0"]').click()
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),i
+                if os.getenv('PPL_SCREENSHOTS') and i in (2,5,9,12,13,14,16,20):
+                    exp.screenshot(path=str(Path(os.environ['PPL_SCREENSHOTS'])/f'{period}-q{i:02}-mobile.png'))
+                root.locator('.ppl-hcg-quiz-next').click()
         assert not errors,errors
         print(report)
         browser.close()
