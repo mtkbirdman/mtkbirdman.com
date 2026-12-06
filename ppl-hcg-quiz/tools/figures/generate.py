@@ -30,6 +30,19 @@ def three_view():
     return fig
 FIGURES['glider-three-view']=three_view
 
+FIGURES.update({
+    'reflex-camber':aero.reflex_camber,
+    'wingtip-vortices':aero.wingtip_vortices,
+    'water-ballast-polar':fm.water_ballast_polar,
+    'incidence-and-aoa':aero.incidence_and_aoa,
+    'reflex-camber-moment':aero.reflex_camber_moment,
+    'pressure-center':aero.pressure_center,
+    'boundary-layer-transition':aero.boundary_layer_transition,
+    'winglet-effect':aero.winglet_effect,
+    'altimeter-setting-error':fi.altimeter_setting_error,
+})
+P26_2023_SOURCE_FIGURES={'reflex-camber','wingtip-vortices','water-ballast-polar','incidence-and-aoa','reflex-camber-moment','pressure-center','boundary-layer-transition','winglet-effect','altimeter-setting-error'}
+
 # The 2024-08 source figures used a tight bounding box and 180 dpi.
 SOURCE_FIGURES={'boundary-layer','boundary-layer-separation','wing-geometry','maccready-ring','airspeed-indicator-markings'}
 
@@ -41,6 +54,6 @@ if __name__=='__main__':
     output.mkdir(parents=True,exist_ok=True);configure()
     for name in a.figure or FIGURES:
         fig=FIGURES[name]()
-        save_options=dict(dpi=180,bbox_inches='tight',pad_inches=.14) if name in SOURCE_FIGURES else dict(dpi=160)
+        save_options=dict(dpi=180,bbox_inches='tight',pad_inches=.14) if name in SOURCE_FIGURES else dict(dpi=150) if name in P26_2023_SOURCE_FIGURES else dict(dpi=160)
         for fmt in ('png','svg'):fig.savefig(output/f'{name}.{fmt}',facecolor='white',**save_options)
         plt.close(fig);print(name)

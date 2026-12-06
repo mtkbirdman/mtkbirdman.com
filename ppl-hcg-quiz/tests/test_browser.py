@@ -26,7 +26,7 @@ def test_browser():
     with sync_playwright() as p:
         executable=os.getenv('PPL_CHROMIUM') or shutil.which('chromium') or shutil.which('chromium-browser')
         browser=p.chromium.launch(executable_path=executable,args=['--no-sandbox'])
-        page=browser.new_page(viewport={'width':960,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+        page=browser.new_page(viewport={'width':1280,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         page.set_content(html);roots=page.locator('.ppl-hcg-quiz');root=roots.nth(0)
         assert root.locator('select option').count()==33
         report=page.evaluate('''() => {
@@ -48,7 +48,11 @@ def test_browser():
                 if(q.figureMissing){if(next.disabled)throw Error('skip');skipped++;}
                 else{
                   if(!next.disabled)throw Error('premature next');
-                  const choice=i%3===0?q.answer:i%3===1?(q.answer%4)+1:0;
+                  for(const b of root.querySelectorAll('.ppl-hcg-quiz-options button')) {
+                    const hidden=Number(b.dataset.choice)>q.optionCount;
+                    if(b.hidden!==hidden || b.disabled!==hidden) throw Error('choice count '+key);
+                  }
+                  const choice=i%3===0?q.answer:i%3===1?(q.answer%q.optionCount)+1:0;
                   root.querySelector(`button[data-choice="${choice}"]`).click();graded++;
                   if(next.disabled||root.querySelector('.ppl-hcg-quiz-answer').textContent!==(choice===q.answer?'正解':'不正解'))throw Error('grading '+key);
                   if(exp.hidden===Boolean(q.explanation))throw Error('explanation visibility '+key);
@@ -62,8 +66,8 @@ def test_browser():
         }''')
         assert report['sizes'][:5]==[403,83,103,113,104],report
         assert (report['total'],report['graded'],report['skipped'])==(1366,1361,5),report
-        assert report['withExp']==108,report
-        for period in ('2026-06','2024-08'):
+        assert report['withExp']==168,report
+        for period in ('2026-06','2024-08','2023-07'):
             label=next(q['label'] for q in data if q['id']==f'{period}-P26-01')
             approved=[q for q in data if q['id'].startswith(f'{period}-P26-')]
             root.locator('select').select_option(label=label)
@@ -71,13 +75,16 @@ def test_browser():
             for i,q in enumerate(approved,1):
                 root.locator(f'button[data-choice="{q["answer"]}"]').click()
                 assert exp.is_visible()
+                assert root.locator('.ppl-hcg-quiz-options button:visible').count()==q['optionCount']
+                if q['figure']!='-' and not q['figureMissing']:
+                    root.locator('.ppl-hcg-quiz-figure img').evaluate('(el) => el.decode()')
                 assert exp.locator('img').count()==sum('figure' in b for b in q['explanation']['blocks'])
                 for img in exp.locator('img').all():img.evaluate('(el) => el.decode()')
                 assert exp.locator('.ppl-hcg-quiz-references li').count()==len(q['explanation']['references'])
                 for a in exp.locator('.footnote-ref a').all():
                     href=a.get_attribute('href');assert exp.locator('[id="'+href[1:]+'"]').count()==1
                 assert '編集・確認事項（非公開）' not in exp.inner_text()
-                if i==16: assert exp.locator('.swatch').count()==5
+                if period in ('2026-06','2024-08') and i==16: assert exp.locator('.swatch').count()==5
                 if q['explanation']['related_articles']:
                     assert exp.locator('h4').all_text_contents()[-2:]==['関連記事','参考文献']
                 if os.getenv('PPL_SCREENSHOTS') and i in (2,3,5,7,9,12,13,14,16,20):
@@ -89,7 +96,7 @@ def test_browser():
         ids=page.locator('.ppl-hcg-quiz-explanation [id]').evaluate_all('(els)=>els.map(x=>x.id)');assert len(ids)==len(set(ids))==2
         href=root.locator('.footnote-ref a').first.get_attribute('href');root.locator('.footnote-ref a').first.click();assert page.evaluate('location.hash')==href
         page.set_viewport_size({'width':390,'height':850})
-        for period in ('2026-06','2024-08'):
+        for period in ('2026-06','2024-08','2023-07'):
             label=next(q['label'] for q in data if q['id']==f'{period}-P26-01')
             approved=[q for q in data if q['id'].startswith(f'{period}-P26-')]
             root.locator('select').select_option(label=label)

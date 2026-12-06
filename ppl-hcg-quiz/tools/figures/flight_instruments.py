@@ -79,3 +79,103 @@ def airspeed_indicator_markings():
         ax.annotate(label,xy=spt(v,r),xytext=pos,ha='center',va='center',fontsize=11,color=c,arrowprops=dict(arrowstyle='-',color=c,lw=1))
     text(ax,0,-1.18,'白：フラップ操作　緑：常用運用　黄：警戒',INK,fontsize=11)
     return fig
+
+# Source diagrams from approved 2023-07 P26 draft 3.
+def _approved_altimeter_setting_error():
+    from glider_outline import draw_glider
+    fig,ax=plt.subplots(figsize=(6.8,5.5),layout='constrained')
+    ax.set(xlim=(-1.8,13.8),ylim=(-1.2,12.2),aspect='equal');ax.axis('off')
+    ax.plot([0,0],[0,11.65],color=INK,lw=1.2);ax.text(0,11.9,'高度 [ft]',ha='center',fontsize=11)
+    for y in [0,1,9,10]:
+        ax.plot([-.16,.16],[y,y],color=INK,lw=1);ax.text(-.29,y,f'{100*y:,}',ha='right',va='center',fontsize=10)
+    ax.plot([0,13.3],[0,0],color=INK,lw=2)
+    for x in np.arange(.2,13.3,.45):ax.plot([x,x-.28],[0,-.35],color=INK,lw=.65)
+    ax.plot([0,8.4],[1,1],color=ORANGE,lw=1.5,ls='--')
+    ax.plot([0,10.8],[10,10],color=INK,lw=1,ls=':')
+    draw_glider(ax,'side',origin=(8.0,10),scale=.71,lw=1.15)
+    ax.annotate('',xy=(5.1,10),xytext=(5.1,1),arrowprops=dict(arrowstyle='<->',color=BLUE,lw=1.8))
+    ax.text(5.4,5.8,'計器高度\n900 ft',color=BLUE,ha='left',va='center',fontsize=12)
+    ax.annotate('',xy=(11.9,10),xytext=(11.9,0),arrowprops=dict(arrowstyle='<->',color=GREEN,lw=1.6))
+    ax.text(12.15,7.7,'対地高度\n約1,000 ft',color=GREEN,ha='left',va='center',fontsize=10)
+    ax.text(.25,1.22,'誤設定 29.82 inHg',ha='left',color=ORANGE,fontsize=10)
+    ax.text(.25,.18,'正しい QNH 29.92 inHg',ha='left',color=INK,fontsize=10)
+    ax.annotate('',xy=(8.5,1),xytext=(8.5,0),arrowprops=dict(arrowstyle='<->',color=ORANGE,lw=1.4))
+    ax.text(8.75,.5,'約100 ft',ha='left',va='center',color=ORANGE,fontsize=10)
+    ax.text(9.5,2.45,r'$\frac{10\;\mathrm{ft}}{0.01\;\mathrm{inHg}}\times 0.10\;\mathrm{inHg}$'+'\n= 100 ft',ha='center',va='center',fontsize=10,color=INK)
+    ax.text(6.6,-.75,'地表面（標高 0 ft）',ha='center',fontsize=11)
+    return fig
+
+
+
+def altimeter_correction(qnh, setting, indicated_altitude_ft, ground_elevation_ft=0., *,
+                         pressure_unit='inHg', feet_per_pressure_unit=None):
+    """Near-sea-level pressure-setting approximation, not a true-altitude model.
+
+    Return (signed correction, corrected indication, height above ground), in ft.
+    The setting and QNH must be in the same unit. Defaults follow exam approximations.
+    """
+    factors={'inHg':1000., 'hPa':30.}
+    if pressure_unit not in factors:
+        raise ValueError('pressure_unit must be inHg or hPa')
+    k=factors[pressure_unit] if feet_per_pressure_unit is None else float(feet_per_pressure_unit)
+    qnh,setting,indicated_altitude_ft,ground_elevation_ft=map(float,(qnh,setting,indicated_altitude_ft,ground_elevation_ft))
+    if not np.isfinite([qnh,setting,indicated_altitude_ft,ground_elevation_ft,k]).all() or min(qnh,setting,k)<=0:
+        raise ValueError('Pressures and conversion factor must be positive; all inputs finite.')
+    correction=round(k*(qnh-setting),10)
+    corrected=indicated_altitude_ft+correction
+    return correction,corrected,corrected-ground_elevation_ft
+
+
+def altimeter_setting_error(qnh=29.92, setting=29.82, indicated_altitude_ft=900.,
+                            ground_elevation_ft=0., *, pressure_unit='inHg',
+                            feet_per_pressure_unit=None, show_calculation=True):
+    """Draw the pressure-setting reference planes and one fixed aircraft position.
+
+    The default case retains the approved layout exactly. Other cases share the
+    same calculation and glider outline, with a separate label column to avoid
+    collisions between nearby altitude levels. The vertical scale is linear.
+    AGL is approximate (temperature and other instrument errors are omitted).
+    """
+    delta,h,agl=altimeter_correction(qnh,setting,indicated_altitude_ft,ground_elevation_ft,
+                                      pressure_unit=pressure_unit,feet_per_pressure_unit=feet_per_pressure_unit)
+    if agl<0:
+        raise ValueError('Corrected aircraft position is below the specified ground.')
+    k=({'inHg':1000.,'hPa':30.}[pressure_unit] if feet_per_pressure_unit is None else float(feet_per_pressure_unit))
+    if (qnh,setting,indicated_altitude_ft,ground_elevation_ft,pressure_unit,k,show_calculation)==(29.92,29.82,900.,0.,'inHg',1000.,True):
+        return _approved_altimeter_setting_error()
+    # Keep the datum and ground separate; zero correction and zero AGL are valid.
+    ground=float(ground_elevation_ft); ind=float(indicated_altitude_ft)
+    low=min(0.,delta,ground,h); high=max(0.,delta,ground,h)
+    scale=10./max(high-low,100.)
+    y=lambda v:(v-low)*scale
+    fmt=lambda v:f'{v:,.2f}'.rstrip('0').rstrip('.')
+    pformat=lambda p:f'{p:.2f}' if pressure_unit=='inHg' else f'{p:g}'
+    fig,ax=plt.subplots(figsize=(8.6,5.5),layout='constrained')
+    ax.set(xlim=(-1.1,19.2),ylim=(-1.5,12.7),aspect='equal');ax.axis('off')
+    ax.plot([0,0],[-.4,11.3],color=INK,lw=1.2);ax.text(0,11.55,'高度 [ft]',ha='center',fontsize=11)
+    # If levels are very close, leave all levels visible but avoid overlapping tick text.
+    last=-100.
+    for v in sorted(set([0.,delta,ground,h])):
+        yy=y(v);ax.plot([-.14,.14],[yy,yy],color=INK,lw=1)
+        if yy-last>=.44:
+            ax.text(-.25,yy,fmt(v),ha='right',va='center',fontsize=10);last=yy
+    ax.plot([0,9.9],[y(0),y(0)],color=INK,ls=':',lw=1.1)
+    ax.plot([0,9.9],[y(delta),y(delta)],color=ORANGE,ls='--',lw=1.5)
+    ax.plot([0,10.1],[y(ground),y(ground)],color=INK,lw=2)
+    for x in np.arange(.2,10.1,.45):ax.plot([x,x-.28],[y(ground),y(ground)-.26],color=INK,lw=.65)
+    ax.plot([0,9.9],[y(h),y(h)],color=INK,ls=':',lw=1)
+    draw_glider(ax,'side',origin=(5.5,y(h)),scale=.55,lw=1.1)
+    for x,a,b,col in [(2.4,delta,h,BLUE),(4.0,ground,h,GREEN),(1.0,0,delta,ORANGE)]:
+        if abs(y(a)-y(b))>.13:
+            ax.annotate('',xy=(x,y(b)),xytext=(x,y(a)),arrowprops=dict(arrowstyle='<->',color=col,lw=1.7,shrinkA=0,shrinkB=0))
+    entries=[(INK,f'正しい QNH {pformat(qnh)} {pressure_unit}\n基準面：0 ft'),
+             (ORANGE,f'設定値 {pformat(setting)} {pressure_unit}\n基準面：{fmt(delta)} ft'),
+             (INK,f'地表面：標高 {fmt(ground)} ft'),
+             (BLUE,f'計器高度：{fmt(ind)} ft'),
+             (GREEN,f'補正後の指示高度：約 {fmt(h)} ft\n対地高度：約 {fmt(agl)} ft')]
+    for yy,(col,label) in zip([11.1,8.8,6.5,4.85,3.15],entries):
+        ax.text(10.6,yy,label,color=col,ha='left',va='top',fontsize=10)
+    if show_calculation:
+        diff=float(qnh)-float(setting)
+        ax.text(10.6,.85,f'{fmt(k)} ft/{pressure_unit} × ({diff:.6g} {pressure_unit})\n補正量：{delta:+,.2f}'.rstrip('0').rstrip('.')+' ft',ha='left',va='top',fontsize=10,color=ORANGE)
+    return fig

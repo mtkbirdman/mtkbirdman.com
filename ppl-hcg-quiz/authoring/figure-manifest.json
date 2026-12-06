@@ -18,5 +18,14 @@
   "4c7fb1c80e2cfa4cb3dbbf0e2121f9d6395ddb83cd1f2bf9e2661abe33a66a5a": "boundary-layer-separation.png",
   "11c1cc39c89120c8c01f85f7155b2253665f4200bf5a8facee72e130d0adaa82": "boundary-layer.png",
   "ffcd34d62734881eb065fd56ec8bfaa9991eb38f7c6bd130907cd1ed04535d34": "maccready-ring.png",
-  "f300a7101c7a2c43e639229900c3ce052e703baf27c054540d214310504c5890": "wing-geometry.png"
+  "f300a7101c7a2c43e639229900c3ce052e703baf27c054540d214310504c5890": "wing-geometry.png",
+  "3b45e70d3ddf4567080389443e0e30a8daab6ec017a4b21d4ac05f45a57e85e2": "pressure-center.png",
+  "6f5c9fa6a4ddcbeb2cf5dd00452a60b912a2d7c62a3f7d13405577e13f2c8339": "reflex-camber.png",
+  "4928a7fc1678d66902ed0a369a1805ae22160f0326ec40b85821c57e298d4911": "reflex-camber-moment.png",
+  "cfee3dfa548cc985e4b638ecb89fbfd97a9231cff3e201a6eaee043ac2f8bf3a": "incidence-and-aoa.png",
+  "c590fb05f2bc9c41393ff999914c8d73b6b3bc324777e5a9c897991ca3307474": "boundary-layer-transition.png",
+  "1f4b60d7133574d425513b6a19380ccbbbae285022c37befbdc50ed859da4186": "wingtip-vortices.png",
+  "b36084fc48d1a7cbeacb6c7b3dcbd2400655af2ac1d5e3871a53514c476bec7d": "winglet-effect.png",
+  "a63878e941bb0336f28f8716a02deb9dd05cf6cf462f463dd8102ca6aaaef712": "water-ballast-polar.png",
+  "1e02da486762b640e19ef5d28e89f0a0c31483be5c86a27c655cc211994a9ebc": "altimeter-setting-error.png"
 }

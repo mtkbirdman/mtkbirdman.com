@@ -38,3 +38,29 @@ def banked_turn_forces():
         else:
             h=L*np.sin(np.deg2rad(phi));arrow(ax,(x,0),(x+h,W),BLUE,2.5);arrow(ax,(x,0),(x,W),GREEN);arrow(ax,(x,0),(x+h,0),ORANGE);ax.plot([x,x+h,x+h],[W,W,0],':',color='#8899aa');text(ax,x+h+.1,W+.35,'揚力 L',BLUE,ha='left');text(ax,x-.15,W*.65,'L cos φ',GREEN,ha='right');text(ax,x+h*.7,-.35,'L sin φ',ORANGE);text(ax,x+.35,1.1,'φ')
     return fig
+
+# Source diagrams from approved 2023-07 P26 draft 3.
+def water_ballast_polar(weight_ratio=1.44, A=.000026, B=16.0):
+    # Small-glide-angle parabolic drag polar: w = A V^3 + B/V.
+    # Weight ratio k^2; the heavy polar is k*w(V/k), so both
+    # optimum speeds and sink rates scale by k, and best L/D is unchanged.
+    if not np.isfinite([weight_ratio,A,B]).all() or weight_ratio < 1 or A <= 0 or B <= 0:
+        raise ValueError("Weight ratio must be >= 1, and A and B must be positive.")
+    k=np.sqrt(weight_ratio); v=np.linspace(18,52,500)
+    default=(weight_ratio,A,B)==(1.44,.000026,16.0)
+    if not default:
+        v=np.linspace(.65*(B/(3*A))**.25,1.65*(B/A)**.25,500)
+    def w(v): return A*v**3+B/v
+    vm=(B/(3*A))**.25; vb=(B/A)**.25
+    fig,ax=plt.subplots(figsize=(7.6,4.4),layout='constrained')
+    for scale,color,label in [(1,BLUE,'バラストなし'),(k,ORANGE,f'バラストあり（重量{weight_ratio:g}倍）')]:
+        vv=scale*v;ax.plot(vv*3.6,scale*w(v),color=color,lw=2,label=label)
+        for vp,marker in [(vm,'o'),(vb,'s')]:ax.plot(scale*vp*3.6,scale*w(vp),marker=marker,color=color,ms=6)
+    xx=np.linspace(0,145 if default else k*vb*3.6*1.15,100);ax.plot(xx,w(vb)/(vb*3.6)*xx,ls='--',color='gray',label='原点からの共通接線')
+    ax.set(xlim=(0,200),ylim=(3.8,0),xlabel='対気速度 [km/h]',ylabel='沈下率 [m/s]');ax.grid(alpha=.2);ax.legend(loc='lower left',fontsize=10);ax.text(60,.25,'● 最小沈下速度　■ 最良滑空速度',fontsize=10,color=INK)
+    if not default:
+        ax.set(xlim=(0,k*v[-1]*3.6*1.03),ylim=(k*w(v[-1])*1.1,0))
+        ax.texts[0].set_position((k*vb*3.6*.5,k*w(vm)*.35))
+    assert np.isclose(3*A*vb**2-B/vb**2,w(vb)/vb)
+    return fig
+

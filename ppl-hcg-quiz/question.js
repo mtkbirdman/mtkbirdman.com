@@ -76,6 +76,7 @@ for (const [rootIndex, root] of [...document.querySelectorAll('.ppl-hcg-quiz')].
         statement.textContent = question.statement;
         optionButtons.forEach((button, i) => {
             button.textContent = question.options[i];
+            button.hidden = i >= question.optionCount;
         });
 
         figure.replaceChildren();
@@ -100,7 +101,7 @@ for (const [rootIndex, root] of [...document.querySelectorAll('.ppl-hcg-quiz')].
         for (const button of answerButtons) {
             button.classList.remove('is-correct', 'is-incorrect');
             button.removeAttribute('aria-disabled');
-            button.disabled = question.figureMissing;
+            button.disabled = question.figureMissing || button.hidden;
         }
         answer.textContent = '';
         explanation.replaceChildren();
@@ -113,7 +114,7 @@ for (const [rootIndex, root] of [...document.querySelectorAll('.ppl-hcg-quiz')].
     // 選択肢・「分からない」を共通の採点処理で扱う。
     for (const button of answerButtons) {
         button.addEventListener('click', () => {
-            if (!nextButton.disabled) return; // 採点は1問につき1回だけ。
+            if (!nextButton.disabled || button.hidden || button.disabled) return; // 採点は1問につき1回だけ。
 
             const question = selectedQuestions[index];
             const correctAnswer = question.answer;
