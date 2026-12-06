@@ -59,3 +59,126 @@
     max-width: 100%;
     height: auto;
 }
+
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation {
+    border-top: 1px solid #aaa;
+    margin-top: 1em;
+    padding-top: 0.75em;
+    overflow-wrap: anywhere;
+}
+
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation figure {
+    margin: 1em 0;
+}
+
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation img {
+    max-width: 100%;
+    height: auto;
+}
+
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation figcaption {
+    font-size: 0.9em;
+}
+
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* 承認済み解説の書式。外部の数式レンダラーや任意のインラインCSSは使用しない。 */
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation {
+    line-height: 1.65;
+    min-width: 0;
+    max-width: 100%;
+}
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation p { margin: .4em 0 .6em; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation h3,
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation h4,
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation h5 {
+    font-size: 1.05em;
+    line-height: 1.5;
+    margin: 1.15em 0 .5em;
+    padding: .2em 0;
+    background: none;
+    color: inherit;
+    border: 0;
+    border-bottom: 1px solid #bfcbd7;
+}
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation figure { text-align: center; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation figure img { display: block; margin: auto; width: auto; height: auto; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation figcaption { line-height: 1.5; margin-top: .3em; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation table {
+    border-collapse: collapse;
+    font-size: .94em;
+    width: 100%;
+    margin: .6em 0 .8em;
+}
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation td,
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation th {
+    padding: .35em .5em;
+    text-align: left;
+    vertical-align: top;
+    border: 0;
+    border-bottom: 1px solid #d3dce4;
+    overflow-wrap: anywhere;
+}
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation th { background: #e9eff4; color: #274a68; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation .eq {
+    text-align: center;
+    font-family: 'DejaVu Sans', sans-serif;
+    font-size: 1.05em;
+    line-height: 1.6;
+    margin: .5em 0;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: .2em 0;
+}
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation .frac {
+    display: inline-block;
+    vertical-align: middle;
+    text-align: center;
+    max-width: 100%;
+}
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation .frac > span { display: block; padding: 0 .25em; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation .frac > span:first-child { border-bottom: 1px solid currentColor; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation .overline { border-top: 1px solid currentColor; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation table.aligned {
+    display: inline-table;
+    width: auto;
+    max-width: 100%;
+    font-size: 1em;
+    margin: 0;
+    line-height: 1.5;
+}
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation table.aligned td { padding: 0 .15em; border: 0; background: none; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation table.aligned td:first-child { text-align: right; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation .choice-checks { margin: .4em 0 .8em; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation .choice-note,
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation .note { font-size: .86em; line-height: 1.65; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation .choice-note { margin: .2em 0 .65em 1.65em; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation .conclusion { font-weight: 600; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation .solution { margin: .6em 0; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation sup.footnote-ref { font-size: .72em; line-height: 0; vertical-align: super; white-space: nowrap; margin-left: .08em; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation .footnote-ref a { color: inherit; text-decoration: none; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation .footnote-ref a:hover { text-decoration: underline; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation .note:target,
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation .choice-note:target { outline: 1px solid #bfcbd7; outline-offset: 3px; scroll-margin-top: 4em; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation .swatch { display: inline-block; width: .95em; height: .95em; border: 1px solid #8899aa; vertical-align: middle; margin-right: .5em; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation .swatch-yellow { background: #f2cf32; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation .swatch-blue { background: #2166c3; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation .swatch-green { background: #31844c; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation .swatch-white { background: #ffffff; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation .swatch-red { background: #cc3535; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation .ppl-hcg-quiz-references,
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation .ppl-hcg-quiz-related { font-size: .9em; padding-left: 1em; margin: .4em 0; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation .ppl-hcg-quiz-references { list-style: none; padding-left: 0; }
+.ppl-hcg-quiz .ppl-hcg-quiz-explanation .ppl-hcg-quiz-references li { margin: .3em 0; }
+@media (max-width: 600px) {
+    .ppl-hcg-quiz .ppl-hcg-quiz-explanation .eq { font-size: 1em; }
+    .ppl-hcg-quiz .ppl-hcg-quiz-explanation .cg-derivation table.aligned,
+    .ppl-hcg-quiz .ppl-hcg-quiz-explanation .cg-derivation table.aligned tbody,
+    .ppl-hcg-quiz .ppl-hcg-quiz-explanation .cg-derivation table.aligned tr,
+    .ppl-hcg-quiz .ppl-hcg-quiz-explanation .cg-derivation table.aligned td { display: block; width: 100%; text-align: center; }
+    .ppl-hcg-quiz .ppl-hcg-quiz-explanation .cg-derivation table.aligned td:first-child { text-align: center; }
+}

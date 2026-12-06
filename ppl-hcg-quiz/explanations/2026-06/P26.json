@@ -1,0 +1,789 @@
+{
+  "2026-06-P26-01": {
+    "blocks": [
+      {
+        "html": "<p>実際の大気の気温、気圧、密度は、場所や時刻によって異なる。航空機の性能評価や高度計の較正に用いる共通の基準として、国際標準大気（ISA：International Standard Atmosphere）が定められている[1]。</p>"
+      },
+      {
+        "html": "<p>国際標準大気では乾燥した完全気体を仮定し、海面上の気温を15 ℃、気圧を1,013.25 hPa（760 mmHg）、密度を約1.225 kg/m³とする。高度11 kmまでは気温が1 kmにつき6.5 ℃低下する。高度11 kmの気温は、</p>"
+      },
+      {
+        "html": "<div class=\"eq\">15 ℃ − 6.5 ℃/km × 11 km = −56.5 ℃</div>"
+      },
+      {
+        "html": "<p>となる。高度11～20 kmでは−56.5 ℃で一定となり、20 kmより上では気温は再び変化する[2]。</p>"
+      },
+      {
+        "html": "<p>ちなみに、1,000 ftは304.8 mであるため、対流圏の標準気温減率は次のように換算できる[1, 2]。</p>"
+      },
+      {
+        "html": "<div class=\"eq\">0.0065 ℃/m × 304.8 m = 1.9812 ℃ ≈ 2 ℃</div>"
+      },
+      {
+        "html": "<p>航空気象で用いる「高度1,000 ftにつき約2 ℃低下する」という値も、同じ国際標準大気の気温減率を表している（実際の気温減率や乾燥断熱減率とは異なる）。</p>"
+      },
+      {
+        "figure": "standard-atmosphere-temperature.png",
+        "alt": "図1　標準大気の気温の鉛直分布（米国標準大気1976の下層モデル、海面～幾何高度86 km）。",
+        "caption": "図1　標準大気の気温の鉛直分布（米国標準大気1976の下層モデル、海面～幾何高度86 km）。"
+      },
+      {
+        "html": "<h4>選択肢の確認</h4>"
+      },
+      {
+        "html": "<div class=\"choice-checks\"><p>（1）正：乾燥した完全気体を仮定する。</p><p>（2）正：海面上の標準気温は15 ℃。</p><p>（3）正：760 mmHgは1,013.25 hPaに相当する。</p><p>（4）誤：−56.5 ℃まで低下し、11～20 kmで一定となる。</p></div>"
+      }
+    ],
+    "references": [
+      {
+        "title": "Federal Aviation Administration, Glider Flying Handbook, FAA-H-8083-13B, 2024, Chapter 9, Standard Atmosphere, pp. 9-3–9-4.",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook"
+      },
+      {
+        "title": "NASA, NASA/TM—2005-213659, Appendix A—U.S. Standard Atmosphere 1976, Table A1, p. 33.",
+        "url": "https://ntrs.nasa.gov/api/citations/20050207438/downloads/20050207438.pdf#page=39"
+      }
+    ],
+    "related_articles": []
+  },
+  "2026-06-P26-02": {
+    "blocks": [
+      {
+        "html": "<p>航空機の強度、構造及び性能に関する安全性の基準は、航空法施行規則附属書第1に定められている。この基準を適用する際に考慮する航空機の分類を耐空類別という[1]。</p>"
+      },
+      {
+        "html": "<table><thead><tr><th>耐空類別</th><th>概要</th></tr></thead><tbody><tr><td>滑空機 曲技A</td><td>普通の飛行及び曲技飛行に適するもの</td></tr><tr><td>滑空機 実用U</td><td>普通の飛行、又は普通の飛行に加えて一定の曲技飛行に適するもの</td></tr><tr><td>特殊航空機 X</td><td>附属書第1に列挙された他の類別に属さないもの</td></tr></tbody></table>"
+      },
+      {
+        "html": "<p>滑空機曲技A及び滑空機実用Uの最大離陸重量は750 kg以下である。実用Uで対象となる曲技飛行には、きりもみ、普通宙返り、レージーエイト、シャンデルなどが含まれる[1, 2]。</p>"
+      },
+      {
+        "html": "<p>一方、負のGを積極的に発生させる外宙返りや背面飛行、機体が尾部から進むテールスライド、横転などは、実用Uで列挙されている曲技飛行の範囲を超えるため、曲技Aの対象となる[2]。このような運動をイメージすると、実用Uで対象となる曲技飛行を覚えやすい。<sup class=\"footnote-ref\"><a aria-label=\"注1\" href=\"#q02-note1\">※1</a></sup></p>"
+      },
+      {
+        "html": "<p>Xの正式名称は「特殊航空機 X」である。</p>"
+      },
+      {
+        "html": "<p class=\"note\" id=\"q02-note1\">※1 実際に実施できる飛行の種類は、個々の航空機の承認された飛行規程による。</p>"
+      },
+      {
+        "html": "<h4>選択肢の確認</h4>"
+      },
+      {
+        "html": "<div class=\"choice-checks\"><p>（1）正：曲技Aは普通の飛行及び曲技飛行に適する。</p><p>（2）正：実用Uには一定の曲技飛行も含まれる。</p><p>（3）誤：正式名称は特殊航空機X。</p><p>（4）正：普通の飛行に適するものも実用Uに含まれる。</p></div>"
+      }
+    ],
+    "references": [
+      {
+        "title": "国土交通省, 『航空法施行規則』, 附属書第1, 第1章, 1-3（耐空類別）.",
+        "url": "https://laws.e-gov.go.jp/data/MinisterialOrdinance/327M50000800056/609121_1/pict/FUZOKUSHO_01_R03FU013.pdf"
+      },
+      {
+        "title": "国土交通省航空局, 『耐空性審査要領』, 第VI部（第62改正）, 1-1-6 耐空類別.",
+        "url": "https://asims.cab.mlit.go.jp/fsdb/a_taikushinsa.nsf/P-NavW?Count=30&Expand=36.1&OpenPage=&Start=20.3"
+      }
+    ],
+    "related_articles": [
+      {
+        "title": "航空法体系の概要",
+        "url": "https://mtkbirdman.com/ppl-hcg-overview-of-the-aviation-act-framework"
+      }
+    ]
+  },
+  "2026-06-P26-03": {
+    "blocks": [
+      {
+        "html": "<p>翼の周囲では、空気の流速が場所によって異なる。一般的な正の揚力を発生する翼では、上面の流れが下面より速くなる領域が多い。低速で粘性の影響が小さい翼外部の流れでは、ベルヌーイの定理から流速が大きいところほど静圧が低くなる。このように翼の周囲の圧力が場所によって異なるため、翼面上には圧力の空間的な分布が生じる。これを風圧分布という[1, 2]。</p>"
+      },
+      {
+        "html": "<p>翼の表面に作用する圧力を合成して一つの力で表したとき、その合力の作用線が翼弦線と交わる点を風圧中心（Center of Pressure：CP）という[1]。</p>"
+      },
+      {
+        "html": "<p>迎え角（翼弦線と相対気流のなす角）が変化すると、圧力分布と風圧中心の位置も変化する。一般的な正のキャンバを持つ翼型では、失速前の正の揚力を生じる範囲で迎え角が大きくなると、風圧中心は前方へ移動する傾向がある。</p>"
+      },
+      {
+        "figure": "center-of-pressure.png",
+        "alt": "図2　同一翼型上に迎え角ごとの合力を重ねた模式図。矢印の根元が風圧中心。",
+        "caption": "図2　同一翼型上に迎え角ごとの合力を重ねた模式図。矢印の根元が風圧中心。"
+      },
+      {
+        "html": "<p>迎え角が変化しても、その点まわりのピッチングモーメント（機首を上下に回転させるモーメント）がほぼ一定となる点を空力中心（Aerodynamic Center：AC）という。通常の低速域の二次元翼型では前縁から翼弦長の約25%の位置にある[1]。</p>"
+      },
+      {
+        "html": "<h4>選択肢の確認</h4>"
+      },
+      {
+        "html": "<div class=\"choice-checks\"><p>（1）正<sup class=\"footnote-ref\"><a aria-label=\"注1\" href=\"#q03-note1\">※1</a></sup>：風圧分布は圧力の空間的な分布を指す。</p><div class=\"choice-note\" id=\"q03-note1\">※1 選択肢には「圧力が変化する状態を風圧分布という」と書いてあるが、上述の通り、風圧分布とは翼の周囲の圧力の空間的な分布のことである。</div><p>（2）正<sup class=\"footnote-ref\"><a aria-label=\"注2\" href=\"#q03-note2\">※2</a></sup>：風圧中心は圧力の合力の作用位置を表す。</p><div class=\"choice-note\" id=\"q03-note2\">※2 選択肢には「翼の周りの圧力を代表する点」と書いてあるが、上述の通り、風圧中心とは、翼の表面に作用する圧力の合力の作用線と翼弦線が交わる点のことである。</div><p>（3）正<sup class=\"footnote-ref\"><a aria-label=\"注3\" href=\"#q03-note3\">※3</a></sup>：迎え角によって風圧中心は移動する。</p><div class=\"choice-note\" id=\"q03-note3\">※3 選択肢には「滑空機の安定性や翼の構造について好ましい性質ではない」と書いてあるが、機体の安定性や構造荷重は、重心位置、機体全体の空力特性、構造などによって決まるため、風圧中心の移動自体が好ましくないとは限らない。</div><p>（4）誤：一般的な正のキャンバを持つ翼型の失速前の正揚力域では、風圧中心は前方へ移動する傾向がある。25%翼弦は空力中心の位置の目安である。</p></div>"
+      },
+      {
+        "html": "<p class=\"conclusion\">選択肢（1）～（3）にも不正確な表現が含まれるが、一般的な翼型を想定した出題では（4）が最も明確な誤りであるため、正答は選択肢（4）である。</p>"
+      }
+    ],
+    "references": [
+      {
+        "title": "NASA Glenn Research Center, “Center of Pressure,” Beginner’s Guide to Aeronautics.",
+        "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/center-of-pressure/"
+      },
+      {
+        "title": "Federal Aviation Administration, Glider Flying Handbook, FAA-H-8083-13B, 2024, Chapter 3, Bernoulli’s Principle, pp. 3-2–3-3.",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook"
+      }
+    ],
+    "related_articles": []
+  },
+  "2026-06-P26-04": {
+    "blocks": [
+      {
+        "html": "<p>揚力は、航空機に作用する空気力のうち、相対気流に垂直な方向の成分である。翼に発生する揚力は、次の式で表される[1]。</p>"
+      },
+      {
+        "html": "<div class=\"eq\"><i>L</i> = ½ ρ<i>V</i>²<i>S C</i><sub>L</sub></div>"
+      },
+      {
+        "html": "<table><thead><tr><th>記号</th><th>意味</th><th>単位</th></tr></thead><tbody><tr><td>L</td><td>揚力</td><td>N</td></tr><tr><td>ρ</td><td>空気密度</td><td>kg/m³</td></tr><tr><td>V</td><td>対気速度</td><td>m/s</td></tr><tr><td>S</td><td>翼面積</td><td>m²</td></tr><tr><td>C<sub>L</sub></td><td>揚力係数</td><td>無次元</td></tr></tbody></table>"
+      },
+      {
+        "html": "<p>揚力係数は翼型や迎え角などによって変化する。他の条件が一定であれば、揚力は空気密度、翼面積及び揚力係数に比例し、対気速度の2乗に比例する。例えば、対気速度が2倍になると、揚力は4倍になる。</p>"
+      },
+      {
+        "html": "<h4>選択肢の確認</h4>"
+      },
+      {
+        "html": "<div class=\"choice-checks\"><p>（1）誤：対気速度の2乗に比例する。</p><p>（2）誤：揚力係数に比例する。</p><p>（3）正：他の条件が一定なら空気密度に比例する。</p><p>（4）誤：気圧高度との直接の比例関係はない。</p></div>"
+      },
+      {
+        "html": "<div class=\"solution\"><p>気圧高度とは、実際の気圧に対応する国際標準大気上の高度である。国際標準大気の対流圏（0～11 km）では、空気密度と気圧高度の関係は次の式で表される[2]。</p><div class=\"eq\">ρ = ρ<sub>0</sub> (1 − <span class=\"frac\"><span>0.0065 h</span><span>288.15</span></span>)<sup>4.256</sup></div><p>ここで、ρ<sub>0</sub> = 1.225 kg/m³ は海面上の標準空気密度、h は気圧高度 [m] である。空気密度は気圧高度に単純に比例しない。したがって、他の条件が一定でも揚力は気圧高度に比例しない。</p></div>"
+      }
+    ],
+    "references": [
+      {
+        "title": "Federal Aviation Administration, Glider Flying Handbook, FAA-H-8083-13B, 2024, Chapter 3, Lift Formula, pp. 3-2–3-3, Fig. 3-3.",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook"
+      },
+      {
+        "title": "NASA, NASA/TM—2005-213659, Appendix A—U.S. Standard Atmosphere 1976, Table A1, p. 33.",
+        "url": "https://ntrs.nasa.gov/api/citations/20050207438/downloads/20050207438.pdf#page=39"
+      }
+    ],
+    "related_articles": []
+  },
+  "2026-06-P26-05": {
+    "blocks": [
+      {
+        "html": "<p>ポーラーカーブとは、滑空機の対気速度と沈下率（単位時間あたりに失う高度）の関係を示したグラフである。代表的な速度に最小沈下速度と最良滑空速度がある[1]。</p>"
+      },
+      {
+        "html": "<p><b>最小沈下速度：</b>沈下率が最も小さくなる対気速度。静穏な大気中では、一定の高度から最も長い時間滑空できる。<br/><b>最良滑空速度：</b>滑空比（失う高度に対する水平移動距離の比）が最大となる対気速度。静穏な大気中では、一定の高度から最も遠くまで滑空できる。</p>"
+      },
+      {
+        "figure": "glider-polar.png",
+        "alt": "図3　ポーラーカーブと2種類の速度。説明用の曲線であり特定機種の性能値ではない。",
+        "caption": "図3　ポーラーカーブと2種類の速度。説明用の曲線であり特定機種の性能値ではない。"
+      },
+      {
+        "html": "<p>原点と曲線上の点を結ぶ直線の傾きは、両軸を同じ単位に換算すると、概ね滑空比の逆数に相当する。原点から引いた接線は、その傾きが最小となる最良滑空速度を示す。ポーラーカーブは機種、重量、形態によって異なる[1]。</p>"
+      },
+      {
+        "html": "<h4>選択肢の確認</h4>"
+      },
+      {
+        "html": "<div class=\"choice-checks\"><p>（1）正：型式ごとに性能が異なる。</p><p>（2）誤：接点は最良滑空速度を示す。</p><p>（3）正：横軸は対気速度、縦軸は沈下率。</p><p>（4）正：重量の変化に伴って曲線も変化する。</p></div>"
+      }
+    ],
+    "references": [
+      {
+        "title": "Federal Aviation Administration, Glider Flying Handbook, FAA-H-8083-13B, 2024, Chapter 5, Glider Polars, pp. 5-10–5-12.",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook"
+      }
+    ],
+    "related_articles": []
+  },
+  "2026-06-P26-06": {
+    "blocks": [
+      {
+        "html": "<p>翼を真上から見た形状を翼の平面形という。翼の平面形は、翼幅方向の揚力分布、誘導抗力及び失速特性に影響する[1]。</p>"
+      },
+      {
+        "figure": "wing-planform.png",
+        "alt": "図4　代表的な翼の平面形（上方が機首方向）。",
+        "caption": "図4　代表的な翼の平面形（上方が機首方向）。"
+      },
+      {
+        "html": "<p>後退翼では翼端側が後方に、前進翼では翼端側が前方に位置する。前進翼を用いると、主翼の取り付け位置を後方に設けながら、主翼全体の揚力が作用する位置を前方に配置できる。複座滑空機では座席と主翼の配置を調整する設計手段となる。</p>"
+      },
+      {
+        "html": "<p>また、翼幅方向の揚力分布を楕円形に近づけることで、同じ翼幅及び揚力に対する誘導抗力を小さくできる[2]。適切なテーパ翼はそのための設計手段の一つである。</p>"
+      },
+      {
+        "html": "<h4>選択肢の確認</h4>"
+      },
+      {
+        "html": "<div class=\"choice-checks\"><p>（1）正：後退翼では翼端失速を起こしやすい傾向がある。</p><p>（2）正<sup class=\"footnote-ref\"><a aria-label=\"注1\" href=\"#q06-note1\">※1</a></sup>：適切なテーパ翼は誘導抗力を低減できる。</p><div class=\"choice-note\" id=\"q06-note1\">※1 選択肢には「先細翼（テーパ翼）は翼面積が同じ矩形翼より抗力が小さい」と書いてあるが、すべてのテーパー比で抗力が小さくなるとは限らない。テーパー比（翼端翼弦長と翼根翼弦長の比）を適切に選ぶことで、循環分布を楕円循環分布に近づけ、誘導抗力を小さくできる。</div><p>（3）正<sup class=\"footnote-ref\"><a aria-label=\"注2\" href=\"#q06-note2\">※2</a></sup>：同じ翼幅・揚力・飛行条件で、楕円循環分布の誘導抗力は最小となる。</p><div class=\"choice-note\" id=\"q06-note2\">※2 選択肢には「矩形翼は同等の大きさの楕円翼より誘導抗力が大きい」と書いてあるが、同じ翼幅、揚力及び飛行条件で比較した場合、誘導抗力を決めるのは翼の平面形そのものではなく、翼幅方向の循環分布である。</div><p>（4）誤：前進翼では揚力の作用位置を翼の取り付け位置に対して前方へ移せる。</p></div>"
+      },
+      {
+        "html": "<p class=\"conclusion\">選択肢（2）、（3）には不正確な表現が含まれるが、選択肢（4）は前進翼の効果を逆に説明しているため、正答は選択肢（4）である。</p>"
+      }
+    ],
+    "references": [
+      {
+        "title": "Federal Aviation Administration, Glider Flying Handbook, FAA-H-8083-13B, 2024, Chapter 3, Wing Planform, p. 3-6, Fig. 3-9.",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook"
+      },
+      {
+        "title": "NASA Glenn Research Center, “Induced Drag Coefficient,” Beginner’s Guide to Aeronautics.",
+        "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/induced-drag-coefficient/"
+      }
+    ],
+    "related_articles": []
+  },
+  "2026-06-P26-07": {
+    "blocks": [
+      {
+        "html": "<p>機体を正面から見たとき、主翼が水平面から上向きに傾く角度を上反角（Dihedral Angle）という。上反角を持つ機体が横滑りすると、横滑り方向からの気流によって左右の翼の迎え角に差が生じる。</p>"
+      },
+      {
+        "figure": "dihedral-effect.png",
+        "alt": "図5　正面図。機体の右側は図の左側。右から横滑り気流を受けた場合の左右の揚力差。",
+        "caption": "図5　正面図。機体の右側は図の左側。右から横滑り気流を受けた場合の左右の揚力差。"
+      },
+      {
+        "html": "<p>例えば、右からの横滑り気流を受けると、右翼の迎え角が左翼よりも大きくなり、右翼の揚力が増加する。その結果、右翼を持ち上げるローリングモーメントが発生する。</p>"
+      },
+      {
+        "html": "<p>このように横滑りによってローリングモーメントが生じる効果を上反角効果という。上反角効果は主に横安定性（ロール方向）に関係し、方向安定性（ヨー方向）には主として垂直尾翼が寄与する[1]。</p>"
+      },
+      {
+        "html": "<h4>選択肢の確認</h4>"
+      },
+      {
+        "html": "<div class=\"choice-checks\"><p>（1）正<sup class=\"footnote-ref\"><a aria-label=\"注1\" href=\"#q07-note1\">※1</a></sup>：中翼では主翼取り付け高さによる影響が比較的小さい。</p><div class=\"choice-note\" id=\"q07-note1\">※1 選択肢には「中翼機は胴体による上反角効果は得られない」と書いてあるが、中翼機でも胴体と主翼の干渉による上反角効果が厳密に零になるとは限らない。一般に高翼機ではこの干渉によって上反角効果が増加し、低翼機では減少する傾向がある。中翼機ではこの影響が比較的小さい[2]。</div></div>"
+      },
+      {
+        "figure": "wing-height-effect.png",
+        "alt": "図5a　主翼取り付け高さと上反角効果への一般的な寄与（胴体・主翼の干渉の模式図）。",
+        "caption": "図5a　主翼取り付け高さと上反角効果への一般的な寄与（胴体・主翼の干渉の模式図）。"
+      },
+      {
+        "html": "<div class=\"choice-checks\"><p>（2）正：横滑り側の翼の揚力が増える。</p><p>（3）誤：主に横安定性に関係する。</p><p>（4）正：正面から見た翼の水平面に対する角度である。</p></div>"
+      },
+      {
+        "html": "<p class=\"conclusion\">選択肢（1）には不正確な表現が含まれるが、上反角効果は主として横安定性に関係するため、正答は選択肢（3）である。</p>"
+      }
+    ],
+    "references": [
+      {
+        "title": "Federal Aviation Administration, Glider Flying Handbook, FAA-H-8083-13B, 2024, Chapter 3, Stability, p. 3-10, Fig. 3-14.",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook"
+      },
+      {
+        "title": "National Advisory Committee for Aeronautics, Wind-Tunnel Investigation of Effect of Interference on Lateral-Stability Characteristics of Four NACA 23012 Wings, an Elliptical and a Circular Fuselage and Vertical Fins, NACA Report 705, 1940.",
+        "url": "https://digital.library.unt.edu/ark:/67531/metadc66366/"
+      }
+    ],
+    "related_articles": []
+  },
+  "2026-06-P26-08": {
+    "blocks": [
+      {
+        "html": "<p>翼の縦横比（Aspect Ratio：AR）は翼の細長さを表す無次元数であり、翼幅 b と翼面積 S を用いて次の式で定義される[1]。</p>"
+      },
+      {
+        "html": "<div class=\"eq\">AR = <i>b</i>² / <i>S</i></div>"
+      },
+      {
+        "figure": "aspect-ratio.png",
+        "alt": "図6　翼面積が等しく、翼幅と縦横比が異なる翼。",
+        "caption": "図6　翼面積が等しく、翼幅と縦横比が異なる翼。"
+      },
+      {
+        "html": "<p>有限の翼幅を持つ翼では、翼端渦などによって誘導抗力が生じる。誘導抗力係数 C<sub>Di</sub> は、揚力係数 C<sub>L</sub> とスパン効率係数 e を用いて次のように表される[2]。</p>"
+      },
+      {
+        "html": "<div class=\"eq\"><i>C</i><sub>Di</sub> = <i>C</i><sub>L</sub>² / (π<i>e</i> AR)</div>"
+      },
+      {
+        "html": "<p>揚力係数とスパン効率係数が同じであれば、縦横比が大きいほど誘導抗力係数は小さくなる。滑空機の翼が細長いのは、誘導抗力を低減して揚抗比を高めるためである。一方、翼厚は翼型の厚さであり、縦横比を大きくしても翼厚が大きくなるとは限らない。</p>"
+      },
+      {
+        "html": "<h4>選択肢の確認</h4>"
+      },
+      {
+        "html": "<div class=\"choice-checks\"><p>（1）正：縦横比が大きいほど、同じ揚力係数・効率係数では誘導抗力係数が小さくなる。</p><p>（2）正：誘導抗力は上述の条件で減少する。</p><p>（3）正：他の抗力が変わらなければ揚抗比は向上する。</p><p>（4）誤：縦横比から翼厚や安定性は一意に決まらない。</p></div>"
+      }
+    ],
+    "references": [
+      {
+        "title": "Federal Aviation Administration, Glider Flying Handbook, FAA-H-8083-13B, 2024, Chapter 3, Aspect Ratio, pp. 3-6–3-7, Fig. 3-10.",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook"
+      },
+      {
+        "title": "NASA Glenn Research Center, “Induced Drag Coefficient,” Beginner’s Guide to Aeronautics.",
+        "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/induced-drag-coefficient/"
+      }
+    ],
+    "related_articles": []
+  },
+  "2026-06-P26-09": {
+    "blocks": [
+      {
+        "html": "<p>抗力は、航空機に作用する空気力のうち、相対気流に平行で航空機の空気に対する進行方向と反対向きの成分である。基礎的な航空力学では、全抗力を有害抗力と誘導抗力に分類する[1]。</p>"
+      },
+      {
+        "html": "<table><thead><tr><th>分類</th><th>発生する原因</th></tr></thead><tbody><tr><td>有害抗力</td><td>表面の摩擦、機体の形状、部品間の気流の干渉など</td></tr><tr><td>誘導抗力</td><td>有限の翼幅を持つ翼が揚力を発生することに伴うもの</td></tr></tbody></table>"
+      },
+      {
+        "figure": "drag-components.png",
+        "alt": "図7　定常飛行時の誘導抗力、有害抗力、全抗力（簡略モデル）。",
+        "caption": "図7　定常飛行時の誘導抗力、有害抗力、全抗力（簡略モデル）。"
+      },
+      {
+        "html": "<p>一定重量の定常飛行では、低速ほど誘導抗力が、高速ほど有害抗力が大きくなる傾向がある。ダイブブレーキは抗力を増加させ、滑空経路を調整するための装置である[2]。</p>"
+      },
+      {
+        "html": "<h4>選択肢の確認</h4>"
+      },
+      {
+        "html": "<div class=\"choice-checks\"><p>（1）正：基礎的な抗力の分類である。</p><p>（2）誤：誘導抗力は揚力の発生に伴う。</p><p>（3）正<sup class=\"footnote-ref\"><a aria-label=\"注1\" href=\"#q09-note1\">※1</a></sup>：形状抗力と誘導抗力は発生機構が異なる。</p><div class=\"choice-note\" id=\"q09-note1\">※1 選択肢には「形状抗力は揚力には関係がない」と書いてあるが、形状抗力は揚力の変化に伴って変化することがある。有害抗力の要因には摩擦抗力、形状抗力、部品間の干渉抗力などがある。形状抗力は粘性による剥離や後流の形成に伴い、物体後方の圧力が十分に回復しないことなどによって生じる。迎え角が変わると揚力だけでなく圧力分布や剥離状態も変化するため、形状抗力も揚力の変化に伴って変化し得る。</div><p>（4）正：抗力を増加させる装置である。</p></div>"
+      },
+      {
+        "html": "<p class=\"conclusion\">選択肢（3）にも不正確な表現が含まれるが、誘導抗力は定義上、揚力の発生に伴う抗力であるため、正答は選択肢（2）である。</p>"
+      }
+    ],
+    "references": [
+      {
+        "title": "Federal Aviation Administration, Glider Flying Handbook, FAA-H-8083-13B, 2024, Chapter 3, Drag, pp. 3-3–3-5.",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook"
+      },
+      {
+        "title": "Federal Aviation Administration, Glider Flying Handbook, FAA-H-8083-13B, 2024, Chapter 2, Lift/Drag Devices, p. 2-2.",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook"
+      }
+    ],
+    "related_articles": []
+  },
+  "2026-06-P26-10": {
+    "blocks": [
+      {
+        "html": "<p>フラップは主翼の空力特性を調整する装置である。翼型の反りをキャンバという。一般的な後縁フラップを下げるとキャンバが大きくなり、失速前では同じ迎え角でより大きな揚力を得られる[1]。</p>"
+      },
+      {
+        "figure": "flap-types.png",
+        "alt": "図8　後縁フラップの代表的な形式。青色は可動部、橙色の矢印は隙間を通る気流の概念。",
+        "caption": "図8　後縁フラップの代表的な形式。青色は可動部、橙色の矢印は隙間を通る気流の概念。"
+      },
+      {
+        "html": "<table><thead><tr><th>形式</th><th>特徴</th></tr></thead><tbody><tr><td>単純フラップ</td><td>後縁を下げてキャンバを増加させる。大きく下げると気流が剥離しやすい。</td></tr><tr><td>スプリット・フラップ</td><td>後縁の下面だけを下げる。抗力が大きく、主に着陸時に適する。</td></tr><tr><td>隙間フラップ</td><td>隙間を通る気流によってフラップ上面の剥離を遅らせる。</td></tr></tbody></table>"
+      },
+      {
+        "html": "<p>一部の滑空機では、高速滑空に適した空力特性を得るため、フラップを上向き（負のフラップ角）に設定することもある[1]。</p>"
+      },
+      {
+        "html": "<h4>選択肢の確認</h4>"
+      },
+      {
+        "html": "<div class=\"choice-checks\"><p>（1）正：大きな下げ角では剥離しやすい。</p><p>（2）正：スプリット・フラップは抗力が大きく、主に着陸に適する。</p><p>（3）正：小さな下げ角で離陸に利用できる場合がある。</p><p>（4）誤：後縁フラップを下げるとキャンバが増加する。</p></div>"
+      },
+      {
+        "html": "<p class=\"conclusion\">選択肢（2）には不正確な表現が含まれるが、後縁フラップにはキャンバを増加させる効果があるため、正答は選択肢（4）である。</p>"
+      }
+    ],
+    "references": [
+      {
+        "title": "Federal Aviation Administration, Glider Flying Handbook, FAA-H-8083-13B, 2024, Chapter 2, Lift/Drag Devices, p. 2-2.",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook"
+      },
+      {
+        "title": "Federal Aviation Administration, Airplane Flying Handbook, FAA-H-8083-3C, 2021, Chapter 12, Flap Effectiveness.",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/13_afh_ch12.pdf"
+      }
+    ],
+    "related_articles": []
+  },
+  "2026-06-P26-11": {
+    "blocks": [
+      {
+        "html": "<p>機体をロールさせるための操縦翼面を補助翼（Aileron）という。例えば、機体を右に傾ける場合には、右の補助翼が上がり、左の補助翼が下がる。左翼の揚力が増加し、右翼の揚力が減少する。</p>"
+      },
+      {
+        "figure": "adverse-yaw.png",
+        "alt": "図9　右ロール開始時に生じる左右の抗力差とアドバース・ヨー（上面図）。",
+        "caption": "図9　右ロール開始時に生じる左右の抗力差とアドバース・ヨー（上面図）。"
+      },
+      {
+        "html": "<p>通常、このとき左翼の誘導抗力が増加し、左右の翼の抗力差によって機首を左へ向けるヨーイングモーメントが発生する。ロール方向と反対に機首が向く現象をアドバース・ヨーという[1]。</p>"
+      },
+      {
+        "html": "<p>対策の一つに差動補助翼がある。上がる側の舵角を下がる側より大きくすることで抗力差を軽減する[2]。操縦時には補助翼と方向舵を協調させる。</p>"
+      },
+      {
+        "html": "<h4>選択肢の確認</h4>"
+      },
+      {
+        "html": "<div class=\"choice-checks\"><p>（1）正：左右の翼の抗力差が原因となる。</p><p>（2）正：ロール方向と逆向きにヨーする。</p><p>（3）誤：通常、下がった補助翼側の翼の抗力が大きくなる。</p><p>（4）正：差動補助翼は抗力差を軽減する。</p></div>"
+      }
+    ],
+    "references": [
+      {
+        "title": "Federal Aviation Administration, Glider Flying Handbook, FAA-H-8083-13B, 2024, Chapter 3, Turn Coordination, p. 3-13; Chapter 7, Roll-In, p. 7-44.",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook"
+      },
+      {
+        "title": "Federal Aviation Administration, Pilot’s Handbook of Aeronautical Knowledge, FAA-H-8083-25C, 2023, Chapter 6, Differential Ailerons.",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ],
+    "related_articles": []
+  },
+  "2026-06-P26-12": {
+    "blocks": [
+      {
+        "html": "<p>航空機は主翼を傾け、揚力の一部を水平方向に作用させることで旋回する。水平協調旋回で高度を維持するには、揚力の鉛直成分が重量と釣り合う必要がある[1]。</p>"
+      },
+      {
+        "figure": "banked-turn-forces.png",
+        "alt": "図10　水平直線飛行と水平協調旋回の力の釣り合い。",
+        "caption": "図10　水平直線飛行と水平協調旋回の力の釣り合い。"
+      },
+      {
+        "html": "<p>バンク角を φ、揚力を L、重量を W とすると、L cos φ = W である。荷重倍数 n は揚力と重量の比である。</p>"
+      },
+      {
+        "html": "<div class=\"eq\"><i>n</i> = <i>L</i> / <i>W</i> = 1 / cos φ</div>"
+      },
+      {
+        "html": "<p>同じ重量、形態及び空気密度での水平直線飛行時の失速速度を V<sub>S,level</sub> とすると、旋回時の失速速度 V<sub>S</sub> は次のようになる。</p>"
+      },
+      {
+        "html": "<div class=\"eq\"><i>V</i><sub>S</sub> = <i>V</i><sub>S,level</sub> √<span class=\"overline\">(1 / cos φ)</span></div>"
+      },
+      {
+        "html": "<table><thead><tr><th>バンク角</th><th>荷重倍数</th><th>失速速度（直線時60 km/h）</th></tr></thead><tbody><tr><td>0°</td><td>1.00</td><td>60.0 km/h</td></tr><tr><td>30°</td><td>1.15</td><td>64.5 km/h</td></tr><tr><td>45°</td><td>1.41</td><td>71.4 km/h</td></tr><tr><td>60°</td><td>2.00</td><td>84.9 km/h</td></tr></tbody></table>"
+      },
+      {
+        "html": "<p>バンク角60°では失速速度が約41%増加する。<sup class=\"footnote-ref\"><a aria-label=\"注1\" href=\"#q12-note1\">※1</a></sup></p>"
+      },
+      {
+        "html": "<p class=\"note\" id=\"q12-note1\">※1 定常的な水平協調旋回を仮定した式である。無動力の滑空機の旋回は通常、沈下を伴う。</p>"
+      },
+      {
+        "html": "<h4>選択肢の確認</h4>"
+      },
+      {
+        "html": "<div class=\"choice-checks\"><p>（1）誤：45°では直線飛行時の約1.19倍。</p><p>（2）正：水平協調旋回では荷重倍数が増す。</p><p>（3）誤：60°の方が30°より失速速度が大きい。</p><p>（4）誤：バンク角が大きいほど失速速度は増す。</p></div>"
+      }
+    ],
+    "references": [
+      {
+        "title": "Federal Aviation Administration, Glider Flying Handbook, FAA-H-8083-13B, 2024, Chapter 3, Load Factor, pp. 3-11–3-12, Figs. 3-15–3-17.",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook"
+      }
+    ],
+    "related_articles": []
+  },
+  "2026-06-P26-13": {
+    "blocks": [
+      {
+        "html": "<p>滑空機では上昇気流によって高度を獲得することが重要であるが、上昇気流がなくても、操縦桿を引くことで、速度を減らしながら一時的に上昇することができる（stick thermal）。</p>"
+      },
+      {
+        "html": "<p>通常の昇降計（バリオメーター）は静圧の変化から上昇率・沈下率を測定するのみであるため、通常のサーマルと stick thermal を区別することができない。</p>"
+      },
+      {
+        "figure": "total-energy-comparison.png",
+        "alt": "図11　操縦桿を引いて上昇する場合と、速度一定で上昇気流に入る場合の比較。",
+        "caption": "図11　操縦桿を引いて上昇する場合と、速度一定で上昇気流に入る場合の比較。"
+      },
+      {
+        "html": "<p>左図の stick thermal では、運動エネルギーが位置エネルギーに変換されるだけで、機体の持つTE（Total Energy）はほぼ変化しない。右図の通常のサーマルでは、速度を保ったまま上昇気流によって高度が増すため、運動エネルギーを維持したまま位置エネルギーが増加し、TEも増加する。</p>"
+      },
+      {
+        "html": "<p>トータルエナジー昇降計（TE昇降計）では、位置エネルギーと運動エネルギーの変化を併せて評価し、速度と高度の交換による一時的な昇降の指示を補償することで、左図では指示がほぼ変化せず、右図では上昇を指示するようになる[1]。</p>"
+      },
+      {
+        "html": "<p>ベンチュリーを用いる方式では、動圧に応じた負圧を発生させることで、昇降計の指示を補償する。理想的な補償圧力は、静圧 p<sub>s</sub> から動圧 q を差し引いたものとなる[1]。</p>"
+      },
+      {
+        "html": "<div class=\"eq\">p<sub>TE</sub> ≈ p<sub>s</sub> − q</div>"
+      },
+      {
+        "html": "<p>加速しながら降下する際には静圧の増加（Δp<sub>s</sub> &gt; 0）を動圧の増加（Δq &gt; 0）が、減速しながら上昇する際には静圧の減少（Δp<sub>s</sub> &lt; 0）を動圧の減少（Δq &lt; 0）が補償する。</p>"
+      },
+      {
+        "html": "<table><thead><tr><th>機体の運動</th><th>静圧 p<sub>s</sub></th><th>動圧 q</th></tr></thead><tbody><tr><td>加速しながら降下</td><td>増加</td><td>増加</td></tr><tr><td>減速しながら上昇</td><td>減少</td><td>減少</td></tr></tbody></table>"
+      },
+      {
+        "html": "<p>さらに、滑空機自身の沈下率も補償して空気塊の鉛直速度を指示する計器をネットーバリオメーターという[1]。</p>"
+      },
+      {
+        "html": "<h4>選択肢の確認</h4>"
+      },
+      {
+        "html": "<div class=\"choice-checks\"><p>（1）正：速度と高度の交換による指示を補償する。</p><p>（2）正：ベンチュリー等を用いた空気圧式補償方式がある。</p><p>（3）誤：対気速度が減少すると負圧の大きさも減少する。</p><div class=\"solution\"><h5>選択肢（3）の解き方</h5><p>「ベンチュリーによる負圧が降下による静圧の増加を打ち消し」という記述に着目する。</p><p>周囲の静圧を p<sub>s</sub>、ベンチュリーによって生じる負圧を p<sub>v</sub>（= −q）とする。</p><p>降下による静圧の増加は、圧力変化が正（Δp<sub>s</sub> &gt; 0）であることを意味する。この静圧の増加を打ち消すためには、ベンチュリーによる圧力変化が負（Δp<sub>v</sub> &lt; 0）である必要がある。</p><p>すなわち、選択肢は、ベンチュリーによる負圧の大きさが増加すると言っている。</p><p>しかし、対気速度が減少すると、ベルヌーイの定理によりベンチュリーによる負圧の大きさは減少するはずである（Δp<sub>v</sub> &gt; 0）。</p><p>したがって、選択肢（3）の記述は誤りである。</p></div><p>（4）正：空気塊の鉛直速度を指示するバリオメーターをネットーバリオメーターという。</p></div>"
+      }
+    ],
+    "references": [
+      {
+        "title": "Federal Aviation Administration, Glider Flying Handbook, FAA-H-8083-13B, 2024, Chapter 4, Total Energy System and Netto, pp. 4-15–4-16, Figs. 4-25–4-26.",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook"
+      }
+    ],
+    "related_articles": [
+      {
+        "title": "滑空機に搭載されている高度計/速度計/バリオメーターについて",
+        "url": "https://mtkbirdman.com/ppl-hcg-altimeter-asi-variometer"
+      }
+    ]
+  },
+  "2026-06-P26-14": {
+    "blocks": [
+      {
+        "html": "<p>静圧 p<sub>s</sub> は周囲の大気の圧力である。動圧 q は空気密度 ρ と対気速度 V から次のように表される。</p>"
+      },
+      {
+        "html": "<div class=\"eq\"><i>q</i> = ½ ρ<i>V</i>²</div>"
+      },
+      {
+        "html": "<p>滑空機のような低速域では、全圧 p<sub>t</sub> は静圧と動圧の和と近似できる。ピトー管は気流を開口部でせき止め、全圧を測定する。静圧孔は周囲の大気の静圧を測定する[1]。</p>"
+      },
+      {
+        "figure": "pitot-static-system.png",
+        "alt": "図12　ピトー管、静圧孔、対気速度計の圧力配管の模式図。",
+        "caption": "図12　ピトー管、静圧孔、対気速度計の圧力配管の模式図。"
+      },
+      {
+        "html": "<p>対気速度計では、二つの圧力の差を利用する。</p>"
+      },
+      {
+        "html": "<div class=\"eq\"><i>q</i> ≈ <i>p</i><sub>t</sub> − <i>p</i><sub>s</sub></div>"
+      },
+      {
+        "html": "<p>したがってピトー管が測定するのは全圧であり、動圧は全圧と静圧の差から求められる。</p>"
+      },
+      {
+        "html": "<h4>選択肢の確認</h4>"
+      },
+      {
+        "html": "<div class=\"choice-checks\"><p>（1）誤：ピトー管が測るのは全圧。</p><p>（2）正：静圧孔は静圧を測る。</p><p>（3）正：低速の非圧縮近似では全圧と静圧の差が動圧。</p><p>（4）正：ピトー管式ではその圧力差から速度を指示する。</p></div>"
+      }
+    ],
+    "references": [
+      {
+        "title": "Federal Aviation Administration, Glider Flying Handbook, FAA-H-8083-13B, 2024, Chapter 4, Pitot-Static System and Airspeed Indicator, pp. 4-1–4-3.",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook"
+      }
+    ],
+    "related_articles": [
+      {
+        "title": "滑空機に搭載されている高度計/速度計/バリオメーターについて",
+        "url": "https://mtkbirdman.com/ppl-hcg-altimeter-asi-variometer"
+      }
+    ]
+  },
+  "2026-06-P26-15": {
+    "blocks": [
+      {
+        "html": "<p>主翼に氷が付着すると翼表面の形状や粗さが変化し、気流が剥離しやすくなる。その結果、最大揚力係数が低下し、抗力と失速速度が増加する[1]。</p>"
+      },
+      {
+        "html": "<p>高度計は静圧を用いて高度を指示する。静圧孔だけが完全に閉塞すると、計器に供給される静圧は閉塞時の値に固定されるため、高度計は原則として閉塞したときの高度を指示し続ける。</p>"
+      },
+      {
+        "html": "<p>対気速度計は、ピトー管から取得する全圧 p<sub>t</sub> と静圧孔から取得する静圧 p<sub>s</sub> の差を利用する。低速域では、この差は動圧 q に等しい。</p>"
+      },
+      {
+        "html": "<div class=\"eq\">q = p<sub>t</sub> − p<sub>s</sub> = ½ ρ V<sup>2</sup></div>"
+      },
+      {
+        "html": "<p>ここで、ρ は空気密度、V は真対気速度である。指示対気速度（IAS）は、この圧力差を海面上の標準大気密度を用いて速度に換算した値である（低速・計器誤差なしの近似）。</p>"
+      },
+      {
+        "html": "<p>一般に、動圧が一定のまま高度が変わると、ピトー管で取得している全圧（動圧＋静圧）と、静圧孔で取得している静圧が、気圧の変化分だけ同じように増減する。したがって、高度が変化しても全圧と静圧の差は変わらず、対気速度計の指示も変化しない。</p>"
+      },
+      {
+        "html": "<p>静圧孔が閉塞すると、静圧孔から取得する静圧は固定されてしまう。</p>"
+      },
+      {
+        "html": "<p>この状態で降下すると、気圧が増加するため、ピトー管から取得する全圧は大きくなる。しかし、静圧孔から取得する静圧は閉塞しているため変わらない。</p>"
+      },
+      {
+        "html": "<p>よって、動圧が一定であっても、高度の低下によって全圧だけが大きくなるため、本来変わらないはずの全圧と静圧の差が大きくなり、対気速度計は正常な場合よりも大きな速度を指示する[2]。</p>"
+      },
+      {
+        "html": "<table><thead><tr><th>閉塞時の高度に対して</th><th>高度計</th><th>対気速度計</th></tr></thead><tbody><tr><td>上昇した場合</td><td>閉塞時の指示</td><td>本来より小さい</td></tr><tr><td>降下した場合</td><td>閉塞時の指示</td><td>本来より大きい</td></tr></tbody></table>"
+      },
+      {
+        "html": "<h4>選択肢の確認</h4>"
+      },
+      {
+        "html": "<div class=\"choice-checks\"><p>（1）正：翼面の着氷は抗力を増やす。</p><p>（2）正：最大揚力係数が低下するため失速速度が増す。</p><p>（3）誤：完全閉塞時には原則として閉塞時の指示を保つ。</p><p>（4）正：静圧孔だけが閉塞した場合、降下すると正常時のIASより大きく指示する。</p><div class=\"solution\"><h5>選択肢（4）の計算例</h5><p>選択肢（4）は静圧孔が塞がった高度よりも低い高度での指示を問うている。上述のとおり降下時は全圧だけが増えるので、正常な場合よりも大きな速度を指示する。</p><p>例えば、気圧高度8,000 ftで静圧孔が閉塞し、正常時IAS 100 km/hに相当する動圧を一定に保ちながら3,000 ftまで降下する場合を考える。国際標準大気では両高度の静圧は次の値となる[3]。</p><table><thead><tr><th>気圧高度</th><th>静圧 [Pa]</th></tr></thead><tbody><tr><td>8,000 ft</td><td>75,262.4</td></tr><tr><td>3,000 ft</td><td>90,811.7</td></tr><tr><td>増加量</td><td>15,549.3</td></tr></tbody></table><p>正常な対気速度計で100 km/hを指示する動圧は、海面上の標準空気密度1.225 kg/m³を用いて、</p><div class=\"eq\">q = ½ × 1.225 × (100 / 3.6)<sup>2</sup> ≈ 473 Pa</div><p>となる。閉塞後の降下では全圧が15,549 Pa増える一方、計器に供給される静圧は変化しないため、計器に作用する圧力差は、</p><div class=\"eq\">Δp ≈ 473 + 15,549 = 16,022 Pa</div><p>となる。この圧力差を低速域の速度計の換算式に代入すると、</p><div class=\"eq\">V<sub>ind</sub> = 3.6 √(2 × 16,022 / 1.225) ≈ 582 km/h</div><p>となる。正常なら100 km/hを指示する状態でも、約582 km/hに相当する圧力差が速度計に作用する。通常の飛行速度に相当する動圧が、高度変化に伴う静圧差に比べて非常に小さいことが分かる。</p></div></div>"
+      }
+    ],
+    "references": [
+      {
+        "title": "Federal Aviation Administration, Glider Flying Handbook, FAA-H-8083-13B, 2024, Chapter 3, Stalls, p. 3-15.",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook"
+      },
+      {
+        "title": "Federal Aviation Administration, Pilot’s Handbook of Aeronautical Knowledge, FAA-H-8083-25C, 2023, Chapter 8, Blockage of the Pitot-Static System.",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      },
+      {
+        "title": "NASA, NASA/TM—2005-213659, Appendix A—U.S. Standard Atmosphere 1976, Table A1, p. 33.",
+        "url": "https://ntrs.nasa.gov/api/citations/20050207438/downloads/20050207438.pdf#page=39"
+      }
+    ],
+    "related_articles": [
+      {
+        "title": "滑空機に搭載されている高度計/速度計/バリオメーターについて",
+        "url": "https://mtkbirdman.com/ppl-hcg-altimeter-asi-variometer"
+      }
+    ]
+  },
+  "2026-06-P26-16": {
+    "blocks": [
+      {
+        "html": "<p>滑空機に装備されている操縦装置及び操作装置の色識別は、耐空性審査要領第VI部の4-5-6に規定されている[1]。</p>"
+      },
+      {
+        "html": "<table><thead><tr><th>操作装置</th><th>色</th></tr></thead><tbody><tr><td>曳航離脱装置</td><td><span class=\"swatch swatch-yellow\"></span>黄</td></tr><tr><td>エア・ブレーキ</td><td><span class=\"swatch swatch-blue\"></span>青</td></tr><tr><td>縦のトリム</td><td><span class=\"swatch swatch-green\"></span>緑</td></tr><tr><td>キャノピー開閉装置</td><td><span class=\"swatch swatch-white\"></span>白</td></tr><tr><td>キャノピー投下装置</td><td><span class=\"swatch swatch-red\"></span>赤</td></tr></tbody></table>"
+      },
+      {
+        "html": "<p>曳航離脱装置は、曳航索を滑空機から離脱させるための装置であり、黄色で識別される。</p>"
+      }
+    ],
+    "references": [
+      {
+        "title": "国土交通省航空局, 『耐空性審査要領』, 第VI部（第62改正）, 4-5-6 操縦装置及び操作装置の色識別及び配置.",
+        "url": "https://asims.cab.mlit.go.jp/fsdb/a_taikushinsa.nsf/P-NavW?Count=30&Expand=36.1&OpenPage=&Start=20.3"
+      }
+    ],
+    "related_articles": []
+  },
+  "2026-06-P26-17": {
+    "blocks": [
+      {
+        "html": "<p>一般的なピトー管式対気速度計が直接指示する速度を指示対気速度（IAS：Indicated Airspeed）という。計器誤差、位置誤差、空気の圧縮性、空気密度などを補正した対気速度には、以下の種類がある[1, 2]。</p>"
+      },
+      {
+        "html": "<table><thead><tr><th>略称</th><th>名称</th><th>意味</th></tr></thead><tbody><tr><td>IAS</td><td>指示対気速度</td><td>対気速度計が直接指示する速度</td></tr><tr><td>CAS</td><td>較正対気速度</td><td>IASを計器誤差及び位置誤差について補正した速度</td></tr><tr><td>EAS</td><td>等価対気速度</td><td>CASを空気の圧縮性の影響について補正した速度</td></tr><tr><td>TAS</td><td>真対気速度</td><td>周囲の空気に対する航空機の実際の速度</td></tr></tbody></table>"
+      },
+      {
+        "html": "<p>同じ指示対気速度でも、空気密度が小さいほど真対気速度は一般に大きくなる。低速の滑空機ではCASとEASとの差が小さいことが多い。</p>"
+      }
+    ],
+    "references": [
+      {
+        "title": "Federal Aviation Administration, Glider Flying Handbook, FAA-H-8083-13B, 2024, Chapter 4, Types of Airspeed, pp. 4-4–4-5.",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook"
+      },
+      {
+        "title": "Federal Aviation Administration, Pilot’s Handbook of Aeronautical Knowledge, FAA-H-8083-25C, 2023, Chapter 8, Airspeed Indicator.",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ],
+    "related_articles": [
+      {
+        "title": "滑空機に搭載されている高度計/速度計/バリオメーターについて",
+        "url": "https://mtkbirdman.com/ppl-hcg-altimeter-asi-variometer"
+      }
+    ]
+  },
+  "2026-06-P26-18": {
+    "blocks": [
+      {
+        "html": "<p>磁気コンパスは地磁気を利用して方位を指示する計器である。地磁気には鉛直成分もあり、地磁気の方向と水平面のなす角を伏角という。加減速や旋回によってコンパスが傾くと、伏角に起因する指示誤差が生じる[1]。</p>"
+      },
+      {
+        "html": "<p><b>加速度誤差：</b>北半球では、東または西に向かうときに最も顕著に現れる。加速時は北寄り、減速時は南寄りを指示する。</p>"
+      },
+      {
+        "figure": "compass-acceleration-error.png",
+        "alt": "図13　北半球で東向きに飛行している場合。灰色は実際の方位、色付きの矢印は指示方位。",
+        "caption": "図13　北半球で東向きに飛行している場合。灰色は実際の方位、色付きの矢印は指示方位。"
+      },
+      {
+        "html": "<p>英語では ANDS（Accelerate North, Decelerate South）と覚えることができる。</p>"
+      },
+      {
+        "html": "<p><b>北旋誤差：</b>北向きの方位から旋回すると、磁気コンパスの指示は実際の方位変化に遅れ、場合によっては反対方向を指示する。南向きから旋回すると指示が先行する。誤差は北・南に近い方位で大きい[1]。</p>"
+      },
+      {
+        "html": "<h4>選択肢の確認</h4>"
+      },
+      {
+        "html": "<div class=\"choice-checks\"><p>（1）誤：北半球の東西方向では加速で北寄り、減速で南寄りに指示する。</p><p>（2）正：東西方向で最も顕著となる。</p><p>（3）正：北寄りでは指示が遅れ、北に近い方位では逆向きの指示も起こる。</p><p>（4）正：北・南付近で旋回誤差が大きい。</p></div>"
+      }
+    ],
+    "references": [
+      {
+        "title": "Federal Aviation Administration, Pilot’s Handbook of Aeronautical Knowledge, FAA-H-8083-25C, 2023, Chapter 8, Magnetic Compass, Magnetic Dip, Turning and Acceleration Errors.",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ],
+    "related_articles": []
+  },
+  "2026-06-P26-19": {
+    "blocks": [
+      {
+        "html": "<p>重心（CG：Center of Gravity）とは、機体全体の重量が一つの点に集中して作用すると考えたときのその点である。重心の位置を示すため、製造者は機体に位置の基準となる基準面（リファレンス・デイタム）を設定する。その位置は機種によって異なる[1]。</p>"
+      },
+      {
+        "figure": "weight-and-balance.png",
+        "alt": "図14　基準面を側面から見た基準線と重心位置の関係（模式図）。",
+        "caption": "図14　基準面を側面から見た基準線と重心位置の関係（模式図）。"
+      },
+      {
+        "html": "<p>重心位置は操縦者やバラストの重量・搭載位置によって変わる。一般に重心位置が後方になるほど縦の静安定性が低下し、後方限界を超えると失速やきりもみからの回復に悪影響を及ぼすことがある。</p>"
+      },
+      {
+        "html": "<p>重心位置は基準面からの距離のほか、空力平均翼弦（MAC：Mean Aerodynamic Chord）の前縁からの位置を翼弦長に対する百分率で表すこともある。</p>"
+      },
+      {
+        "html": "<h4>選択肢の確認</h4>"
+      },
+      {
+        "html": "<div class=\"choice-checks\"><p>（1）正：基準面の位置は製造者が機種ごとに定める。</p><p>（2）誤：基準面は位置を測る基準、重心は重量の作用点。</p><p>（3）正：後方重心では縦の静安定性が低下する。</p><p>（4）正：MAC前縁からの位置を翼弦長に対する百分率で表せる。</p></div>"
+      }
+    ],
+    "references": [
+      {
+        "title": "Federal Aviation Administration, Glider Flying Handbook, FAA-H-8083-13B, 2024, Chapter 5, Weight & Balance and Center of Gravity, pp. 5-15–5-16.",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook"
+      },
+      {
+        "title": "Federal Aviation Administration, Pilot’s Handbook of Aeronautical Knowledge, FAA-H-8083-25C, 2023, Chapter 10, Weight and Balance.",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak"
+      }
+    ],
+    "related_articles": []
+  },
+  "2026-06-P26-20": {
+    "blocks": [
+      {
+        "html": "<div class=\"cg-derivation\">\n<p>航空機の重心位置は、各部の質量と基準点からの距離の積の総和を、航空機全体の質量で割ることによって求められる[1]。</p>\n<div class=\"eq\"><i>x</i><sub>CG</sub> = <span class=\"frac\"><span>Σ <i>mx</i></span><span>Σ <i>m</i></span></span></div>\n<table><thead><tr><th>記号</th><th>意味</th></tr></thead><tbody><tr><td><i>m</i></td><td>各部の質量</td></tr><tr><td><i>x</i></td><td>各部の基準点からの位置</td></tr><tr><td><i>x</i><sub>CG</sub></td><td>重心位置</td></tr><tr><td>Δ<i>m</i></td><td>取り下ろすバラストの質量</td></tr><tr><td><i>x</i><sub>b</sub></td><td>バラストの搭載位置</td></tr><tr><td>Δ<i>x</i></td><td>重心の移動量</td></tr></tbody></table>\n<p>質量 Δ<i>m</i> のバラストを取り下ろしたとき、重心位置が Δ<i>x</i> だけ移動するとすると、</p>\n<div class=\"eq\"><i>x</i><sub>CG</sub> + Δ<i>x</i> = <span class=\"frac\"><span>Σ <i>mx</i> − Δ<i>m x</i><sub>b</sub></span><span>Σ <i>m</i> − Δ<i>m</i></span></span></div>\n<p>となる。この式を整理すると、</p>\n<div class=\"eq\"><table class=\"aligned\"><tr><td>(Σ <i>m</i> − Δ<i>m</i>)(<i>x</i><sub>CG</sub> + Δ<i>x</i>)</td><td>= Σ <i>mx</i> − Δ<i>m x</i><sub>b</sub></td></tr></table></div>\n<div class=\"eq\"><table class=\"aligned\"><tr><td>Δ<i>m</i>(<i>x</i><sub>CG</sub> + Δ<i>x</i> − <i>x</i><sub>b</sub>)</td><td>= <i>x</i><sub>CG</sub> Σ <i>m</i> − Σ <i>mx</i> + Δ<i>x</i> Σ <i>m</i></td></tr></table></div>\n<p>重心位置の定義より、</p><div class=\"eq\"><i>x</i><sub>CG</sub> Σ <i>m</i> − Σ <i>mx</i> = 0</div>\n<p>であるから、</p><div class=\"eq\">Δ<i>m</i>(<i>x</i><sub>CG</sub> + Δ<i>x</i> − <i>x</i><sub>b</sub>) = Δ<i>x</i> Σ <i>m</i></div>\n<p>したがって、取り下ろすバラストの質量は、</p><div class=\"eq\">Δ<i>m</i> = <span class=\"frac\"><span>Δ<i>x</i> Σ <i>m</i></span><span><i>x</i><sub>CG</sub> + Δ<i>x</i> − <i>x</i><sub>b</sub></span></span></div><p>となる。</p>\n</div>"
+      },
+      {
+        "html": "<p>この式に、この問題の条件である以下の値を代入すると、</p>"
+      },
+      {
+        "html": "<table><thead><tr><th>項目</th><th>数値</th></tr></thead><tbody><tr><td>機体全体の質量 Σ <i>m</i></td><td>600 kg</td></tr><tr><td>重心位置 <i>x</i><sub>CG</sub></td><td>+6 cm</td></tr><tr><td>重心の移動量 Δ<i>x</i></td><td>+1 cm</td></tr><tr><td>バラスト搭載位置 <i>x</i><sub>b</sub></td><td>−53 cm</td></tr></tbody></table>"
+      },
+      {
+        "html": "<p class=\"note\">位置及び移動量は、後方を正とする。</p>"
+      },
+      {
+        "html": "<div class=\"eq\"><table class=\"aligned\"><tr><td>Δ<i>m</i></td><td>= <span class=\"frac\"><span>Δ<i>x</i> Σ <i>m</i></span><span><i>x</i><sub>CG</sub> + Δ<i>x</i> − <i>x</i><sub>b</sub></span></span></td></tr><tr><td></td><td>= <span class=\"frac\"><span>1 × 600</span><span>6 + 1 − (−53)</span></span></td></tr><tr><td></td><td>= <span class=\"frac\"><span>600</span><span>60</span></span></td></tr><tr><td></td><td>= 10 kg</td></tr></table></div>"
+      },
+      {
+        "html": "<p>となる。</p>"
+      }
+    ],
+    "references": [
+      {
+        "title": "Federal Aviation Administration, Glider Flying Handbook, FAA-H-8083-13B, 2024, Chapter 5, Weight & Balance, p. 5-16, Fig. 5-19.",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook"
+      }
+    ],
+    "related_articles": []
+  }
+}

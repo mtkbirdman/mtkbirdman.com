@@ -1,6 +1,6 @@
 // 各ショートコードのクイズを独立して初期化する。
 // WordPressがフッターでこのスクリプトを読み込むため、HTMLは生成済み。
-for (const root of document.querySelectorAll('.ppl-hcg-quiz')) {
+for (const [rootIndex, root] of [...document.querySelectorAll('.ppl-hcg-quiz')].entries()) {
     const questions = JSON.parse(root.querySelector('.ppl-hcg-quiz-data').textContent);
     const select = root.querySelector('.ppl-hcg-quiz-select');
     const message = root.querySelector('.ppl-hcg-quiz-message');
@@ -13,6 +13,7 @@ for (const root of document.querySelectorAll('.ppl-hcg-quiz')) {
     const answerButtons = [...root.querySelectorAll('button[data-choice]')];
     const nextButton = root.querySelector('.ppl-hcg-quiz-next');
     const answer = root.querySelector('.ppl-hcg-quiz-answer');
+    const explanation = root.querySelector('.ppl-hcg-quiz-explanation');
 
     let selectedQuestions = [];
     let index = 0;
@@ -38,14 +39,20 @@ for (const root of document.querySelectorAll('.ppl-hcg-quiz')) {
 
         // 年月・科目別はCSVの順番と全問題を維持する。
         if (mode !== 'label') {
-            // 既存仕様と同じく、問題文・正解番号が一致する問題を重複とする。
-            const seen = new Set();
-            selectedQuestions = selectedQuestions.filter(question => {
-                const key = JSON.stringify([question.statement, question.answer]);
-                if (seen.has(key)) return false;
-                seen.add(key);
-                return true;
-            });
+            // 図が欠けた問題はシャッフルから除外。年月・科目別では原典の問番号を維持する。
+            // 問題文、選択肢、正答、画像、科目が一致する場合だけ重複扱いとする。
+            const unique = new Map();
+            for (const question of selectedQuestions) {
+                if (question.figureMissing) continue;
+                const key = JSON.stringify([
+                    question.subject, question.statement.trim(), question.options.map(option => option.trim()),
+                    question.answer, question.figure
+                ]);
+                const previous = unique.get(key);
+                // 同一問題の解説が承認済みなら、その出題版を優先する。
+                if (!previous || (!previous.explanation && question.explanation)) unique.set(key, question);
+            }
+            selectedQuestions = [...unique.values()];
 
             // Fisher–Yates法：残っている要素から均等に1つ選ぶ。
             for (let i = selectedQuestions.length - 1; i > 0; i--) {
@@ -73,11 +80,18 @@ for (const root of document.querySelectorAll('.ppl-hcg-quiz')) {
 
         figure.replaceChildren();
         figure.hidden = question.figure === '-';
-        if (!figure.hidden) {
+        if (question.figureMissing) {
+            figure.textContent = '問題の図が未収録のため、採点せず次の問題に進んでください。';
+        } else if (!figure.hidden) {
             const image = document.createElement('img');
             image.alt = '問題の図';
             image.addEventListener('error', () => {
-                image.replaceWith('問題の図を読み込めませんでした。');
+                if (selectedQuestions[index] !== question || !figure.contains(image)) return;
+                image.replaceWith('問題の図を読み込めませんでした。採点せず次の問題に進んでください。');
+                if (nextButton.disabled) {
+                    for (const button of answerButtons) button.disabled = true;
+                    nextButton.disabled = false;
+                }
             }, { once: true });
             image.src = root.dataset.figureUrl + encodeURIComponent(question.figure);
             figure.append(image);
@@ -86,9 +100,12 @@ for (const root of document.querySelectorAll('.ppl-hcg-quiz')) {
         for (const button of answerButtons) {
             button.classList.remove('is-correct', 'is-incorrect');
             button.removeAttribute('aria-disabled');
+            button.disabled = question.figureMissing;
         }
         answer.textContent = '';
-        nextButton.disabled = true;
+        explanation.replaceChildren();
+        explanation.hidden = true;
+        nextButton.disabled = !question.figureMissing;
     }
 
     select.addEventListener('change', startQuiz);
@@ -98,7 +115,8 @@ for (const root of document.querySelectorAll('.ppl-hcg-quiz')) {
         button.addEventListener('click', () => {
             if (!nextButton.disabled) return; // 採点は1問につき1回だけ。
 
-            const correctAnswer = selectedQuestions[index].answer;
+            const question = selectedQuestions[index];
+            const correctAnswer = question.answer;
             const isCorrect = Number(button.dataset.choice) === correctAnswer;
             if (!isCorrect) button.classList.add('is-incorrect');
             optionButtons[correctAnswer - 1].classList.add('is-correct');
@@ -108,6 +126,66 @@ for (const root of document.querySelectorAll('.ppl-hcg-quiz')) {
                 answerButton.setAttribute('aria-disabled', 'true');
             }
             nextButton.disabled = false;
+
+            // 解説未登録でも従来どおり採点・次問への移動ができる。
+            if (!question.explanation) return;
+            const heading = document.createElement('h3');
+            heading.textContent = '解説';
+            explanation.append(heading);
+            for (const block of question.explanation.blocks) {
+                if (block.html !== undefined) {
+                    const content = document.createElement('div');
+                    // PHP側で許可タグに限定している。
+                    content.innerHTML = block.html;
+                    explanation.append(content);
+                } else {
+                    const figure = document.createElement('figure');
+                    const image = document.createElement('img');
+                    image.alt = block.alt;
+                    image.src = root.dataset.explanationFigureUrl + encodeURIComponent(block.figure);
+                    figure.append(image);
+                    if (block.caption) {
+                        const caption = document.createElement('figcaption');
+                        caption.textContent = block.caption;
+                        figure.append(caption);
+                    }
+                    explanation.append(figure);
+                }
+            }
+            // 脚注のIDは同一ページの別クイズや既存記事と衝突させない。
+            const prefix = `ppl-hcg-quiz-${rootIndex}-${question.id}-`;
+            const footnoteIds = new Map();
+            for (const target of explanation.querySelectorAll('[id]')) {
+                const original = target.id;
+                target.id = prefix + original;
+                footnoteIds.set(original, target.id);
+            }
+            for (const anchor of explanation.querySelectorAll('a[href^="#"]')) {
+                const id = anchor.getAttribute('href').slice(1);
+                if (footnoteIds.has(id)) anchor.setAttribute('href', '#' + footnoteIds.get(id));
+                else anchor.removeAttribute('href');
+            }
+            for (const [title, links, ordered] of [
+                ['関連記事', question.explanation.related_articles, false],
+                ['参考文献', question.explanation.references, true]
+            ]) {
+                if (!links.length) continue;
+                const heading = document.createElement('h4');
+                heading.textContent = title;
+                const list = document.createElement(ordered ? 'ol' : 'ul');
+                list.className = ordered ? 'ppl-hcg-quiz-references' : 'ppl-hcg-quiz-related';
+                for (const [linkIndex, link] of links.entries()) {
+                    const item = document.createElement('li');
+                    const anchor = document.createElement('a');
+                    anchor.href = link.url;
+                    anchor.textContent = link.title;
+                    if (ordered) item.append(`[${linkIndex + 1}] `);
+                    item.append(anchor);
+                    list.append(item);
+                }
+                explanation.append(heading, list);
+            }
+            explanation.hidden = false;
         });
     }
 

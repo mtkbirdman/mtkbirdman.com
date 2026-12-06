@@ -1,0 +1,17 @@
+{
+  "729677561d7c0f3839dd3f7c8364e1bb6c2eb5c472c4cca3f0e4541c23e25fa4": "standard-atmosphere-temperature.png",
+  "42b2c4b4da7ca33e163d374fac2f5f3d54b8a7f070f6f259c2b4b00c6e3fdfe4": "center-of-pressure.png",
+  "6430cd681714468df10402165b897f4e11bcfeca1d7593990246b5f47e5218e8": "glider-polar.png",
+  "a388c3e1f99d4665420255db9a8c6231c6b666c33366f4feec625fb2320537ea": "wing-planform.png",
+  "f2dcc6ad141daa91fde53ed07f9cd9856e4b3808abd879ffbae8b4c6a2a3f1e7": "dihedral-effect.png",
+  "c6ab065eb5f0ce2b0eb6f7493fd9fcaceb7c5208c401c49fdfe64981ce6bcdf6": "wing-height-effect.png",
+  "31b626b4d4159223f4a9ceb12e17acc4728d27d5fe6ef25be6d568d88b58ff47": "aspect-ratio.png",
+  "c60d543b7a0e77b78ab074e324371736cac751b01fefeabf5b1917dace607bd5": "drag-components.png",
+  "5af9ed4086af03277c93b12404164ed493f3a3f68df7c3e8173bab5a52b29f7f": "flap-types.png",
+  "e24cac2f36ea49c1632a129bbee1d6d49e18a82e44565b15a0f0172ff4708b78": "adverse-yaw.png",
+  "7b970bccf994bf650857ed2ad5c81ed298b1f865c89b5c931b530e8311dc349f": "banked-turn-forces.png",
+  "be7e1af95958f727de1017f8b08db1e237498e31b8d826a38b339cfdff89f261": "total-energy-comparison.png",
+  "06075b050cd88b653d06347721d10b73c9127811bf121bb4b8f12a62db1ad577": "pitot-static-system.png",
+  "09c47dae88d366ddcb8beebf0e8224bfd5912fd6a6ea4efb4ae215c0c215b63b": "compass-acceleration-error.png",
+  "115aa8832b98f79b8ed177e82bd2c87399b2d23670efabbd3f88cdfe456398cd": "weight-and-balance.png"
+}

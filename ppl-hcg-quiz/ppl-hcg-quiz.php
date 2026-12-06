@@ -2,7 +2,7 @@
 /**
  * Plugin Name: PPL HCG Quiz
  * Description: 自家用操縦士（滑空機）の学科試験問題をショートコードで出題します。
- * Version: 1.1.0
+ * Version: 1.1.2
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Text Domain: ppl-hcg-quiz
@@ -33,6 +33,7 @@ function ppl_hcg_quiz_render(): string
     }
 
     $questions = [];
+    $explanation_sets = [];
     while (($row = fgetcsv($file, 0, ',', '"', '')) !== false) {
         if ($row === [null]) {
             continue;
@@ -42,7 +43,72 @@ function ppl_hcg_quiz_render(): string
             return '<p>問題データに不正な行があります。</p>';
         }
 
+        // 年月・科目別の承認済み解説を各セットにつき一度だけ読み込む。
+        $subject_code = substr($row[3], -4, 3);
+        $period = sprintf('%04d-%02d', (int) $row[1], (int) $row[2]);
+        $set = $period . '/' . $subject_code;
+        $id = $period . '-' . $subject_code . '-' . substr($row[4], -2);
+        if (!isset($explanation_sets[$set])) {
+            $path = __DIR__ . '/explanations/' . $set . '.json';
+            $data = is_readable($path) ? json_decode(file_get_contents($path), true) : null;
+            $explanation_sets[$set] = is_array($data) ? $data : [];
+        }
+
+        $explanation = $explanation_sets[$set][$id] ?? null;
+        $blocks = [];
+        $references = [];
+        $related_articles = [];
+        // HTMLは限定されたタグのみ許可し、図は共通ディレクトリの実在ファイルに限定する。
+        if (is_array($explanation)) {
+            foreach ((array) ($explanation['blocks'] ?? []) as $block) {
+                if (isset($block['html']) && is_string($block['html'])) {
+                    $html = wp_kses($block['html'], [
+                        'p' => ['class' => true, 'id' => true],
+                        'div' => ['class' => true, 'id' => true],
+                        'span' => ['class' => true],
+                        'strong' => [], 'em' => [], 'b' => [], 'i' => [],
+                        'ul' => [], 'ol' => [], 'li' => [], 'sub' => [],
+                        'sup' => ['class' => true], 'br' => [],
+                        'table' => ['class' => true], 'thead' => [], 'tbody' => [],
+                        'tr' => [], 'th' => [], 'td' => [],
+                        'h4' => [], 'h5' => [], 'a' => ['href' => true, 'aria-label' => true],
+                    ], ['https', 'http']);
+                    if (trim($html) !== '') {
+                        $blocks[] = ['html' => $html];
+                    }
+                } elseif (isset($block['figure'], $block['alt']) && is_string($block['figure']) && is_string($block['alt']) &&
+                    preg_match('/^[a-zA-Z0-9_-]+\\.(svg|png|jpe?g|webp)$/i', $block['figure']) &&
+                    is_file(__DIR__ . '/explanation-fig/' . $block['figure'])) {
+                    $blocks[] = [
+                        'figure' => $block['figure'],
+                        'alt' => $block['alt'],
+                        'caption' => (string) ($block['caption'] ?? ''),
+                    ];
+                }
+            }
+            foreach (['references', 'related_articles'] as $field) {
+                foreach ((array) ($explanation[$field] ?? []) as $link) {
+                    if (!isset($link['title'], $link['url']) || !is_string($link['title']) || !is_string($link['url'])) {
+                        continue;
+                    }
+                    $url = esc_url_raw($link['url'], ['https', 'http']);
+                    if (preg_match('~^https?://~i', $url)) {
+                        if ($field === 'references') {
+                            $references[] = ['title' => $link['title'], 'url' => $url];
+                        } else {
+                            $related_articles[] = ['title' => $link['title'], 'url' => $url];
+                        }
+                    }
+                }
+            }
+        }
+
         $questions[] = [
+            'id' => $id,
+            'figureMissing' => $row[7] !== '-' && !is_file(__DIR__ . '/fig/' . $row[7]),
+            'explanation' => $blocks ? [
+                'blocks' => $blocks, 'references' => $references, 'related_articles' => $related_articles,
+            ] : null,
             'label' => $row[0],
             'subject' => $row[3],
             'number' => $row[4],
@@ -61,12 +127,12 @@ function ppl_hcg_quiz_render(): string
     }
 
     // ショートコードを使用したページだけで読み込む。
-    wp_enqueue_style('ppl-hcg-quiz', plugins_url('style.css', __FILE__), [], '1.1.0');
-    wp_enqueue_script('ppl-hcg-quiz', plugins_url('question.js', __FILE__), [], '1.1.0', true);
+    wp_enqueue_style('ppl-hcg-quiz', plugins_url('style.css', __FILE__), [], '1.1.2');
+    wp_enqueue_script('ppl-hcg-quiz', plugins_url('question.js', __FILE__), [], '1.1.2', true);
 
     ob_start();
     ?>
-    <div class="ppl-hcg-quiz" data-figure-url="<?php echo esc_url(plugins_url('fig/', __FILE__)); ?>">
+    <div class="ppl-hcg-quiz" data-figure-url="<?php echo esc_url(plugins_url('fig/', __FILE__)); ?>" data-explanation-figure-url="<?php echo esc_url(plugins_url('explanation-fig/', __FILE__)); ?>">
         <label class="ppl-hcg-quiz-range">
             出題範囲を選択してください:
             <select class="ppl-hcg-quiz-select">
@@ -94,6 +160,7 @@ function ppl_hcg_quiz_render(): string
                 <button type="button" data-choice="0">分からない</button>
             </div>
             <p class="ppl-hcg-quiz-answer" role="status"></p>
+            <section class="ppl-hcg-quiz-explanation" hidden aria-label="解説"></section>
         </div>
         <script type="application/json" class="ppl-hcg-quiz-data"><?php echo $json; ?></script>
     </div>
